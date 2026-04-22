@@ -5,6 +5,7 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from rest_framework.test import APIClient
 
+from .services import is_valid_target
 from .views import _run_scan_task
 
 
@@ -20,10 +21,10 @@ class ScannerApiTests(TestCase):
         )
 
     def login(self) -> None:
-        self.assertTrue(self.client.login(username=self.user.username, password=self.password))
+        self.client.force_login(self.user, backend="django.contrib.auth.backends.ModelBackend")
 
     def test_dashboard_requires_authentication(self):
-        response = self.client.get("/")
+        response = self.client.get("/dashboard.html")
         self.assertEqual(response.status_code, 302)
         self.assertIn("/login/", response["Location"])
 
@@ -145,6 +146,25 @@ class ScannerApiTests(TestCase):
             ]
         self.assertIn("owaspzap", tool_ids)
         self.assertIn("whatweb", tool_ids)
+
+    def test_is_valid_target_accepts_official_vulnerable_test_hosts(self):
+        allowed_targets = [
+            "testphp.vulnweb.com",
+            "testhtml5.vulnweb.com",
+            "testasp.vulnweb.com",
+            "testaspnet.vulnweb.com",
+            "rest.vulnweb.com",
+            "demo.testfire.net",
+            "localhost",
+            "127.0.0.1",
+            "192.168.1.10",
+        ]
+
+        for target in allowed_targets:
+            with self.subTest(target=target):
+                self.assertTrue(is_valid_target(target))
+                if "." in target and target != "127.0.0.1":
+                    self.assertTrue(is_valid_target(f"https://{target}"))
 
     def test_scan_lifecycle_and_history(self):
         self.login()

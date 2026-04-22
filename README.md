@@ -75,6 +75,10 @@ This project intentionally blocks unauthorized public targets.
 Allowed targets in the current code:
 
 - `testphp.vulnweb.com`
+- `testhtml5.vulnweb.com`
+- `testasp.vulnweb.com`
+- `testaspnet.vulnweb.com`
+- `rest.vulnweb.com`
 - `demo.testfire.net`
 - `localhost`
 - loopback IPs such as `127.0.0.1`

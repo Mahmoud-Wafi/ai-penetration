@@ -198,7 +198,7 @@
                                         <span class="input-group-text bg-dark">
                                             <i class="fas fa-link"></i>
                                         </span>
-                                        <input type="text" id="targetInput" class="form-control cyber-input" placeholder="مثال: testphp.vulnweb.com أو 192.168.1.1" value="testphp.vulnweb.com">
+                                        <input type="text" id="targetInput" class="form-control cyber-input" placeholder="مثال: testphp.vulnweb.com أو testhtml5.vulnweb.com أو 192.168.1.1" value="testphp.vulnweb.com">
                                         <button class="btn btn-outline-primary" onclick="suggestTargets()">
                                             <i class="fas fa-lightbulb"></i>
                                             اقتراحات
@@ -209,14 +209,15 @@
                                         </button>
                                     </div>
                                     <div class="form-text">
-                                        <i class="fas fa-info-circle me-1 text-info"></i> للمواقع التجريبية فقط. مثال: testphp.vulnweb.com, demo.testfire.net
+                                        <i class="fas fa-info-circle me-1 text-info"></i> للمواقع التجريبية الرسمية فقط. أمثلة: testphp.vulnweb.com, testhtml5.vulnweb.com, demo.testfire.net
                                     </div>
                                     <div class="target-rules mt-2">
                                         <div class="small text-warning mb-1">
                                             <i class="fas fa-shield-alt me-1"></i> قواعد فتح الموقع:
                                         </div>
                                         <ul class="small mb-0">
-                                            <li>نطاقات تجريبية معتمدة: testphp.vulnweb.com و demo.testfire.net</li>
+                                            <li>نطاقات VulnWeb الرسمية: testphp.vulnweb.com, testhtml5.vulnweb.com, testasp.vulnweb.com, testaspnet.vulnweb.com, rest.vulnweb.com</li>
+                                            <li>نطاق Altoro Mutual الرسمي: demo.testfire.net</li>
                                             <li>مسموح localhost و 127.0.0.1</li>
                                             <li>عناوين الشبكات الخاصة فقط: 10.x.x.x و 192.168.x.x و 172.16-31.x.x</li>
                                         </ul>
@@ -232,6 +233,18 @@
                                     <div class="d-flex flex-wrap gap-2">
                                         <button class="btn btn-sm btn-outline-info" onclick="setTarget('testphp.vulnweb.com')">
                                             testphp.vulnweb.com
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('testhtml5.vulnweb.com')">
+                                            testhtml5.vulnweb.com
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('testasp.vulnweb.com')">
+                                            testasp.vulnweb.com
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('testaspnet.vulnweb.com')">
+                                            testaspnet.vulnweb.com
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('rest.vulnweb.com')">
+                                            rest.vulnweb.com
                                         </button>
                                         <button class="btn btn-sm btn-outline-info" onclick="setTarget('demo.testfire.net')">
                                             demo.testfire.net

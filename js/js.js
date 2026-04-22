@@ -33,11 +33,16 @@ let languageObserver = null;
 let API_BASE_URL = '';
 const textNodeSource = new WeakMap();
 const attributeSource = new WeakMap();
-const ALLOWED_TEST_HOSTS = new Set([
+const PUBLIC_TEST_HOSTS = [
     'testphp.vulnweb.com',
+    'testhtml5.vulnweb.com',
+    'testasp.vulnweb.com',
+    'testaspnet.vulnweb.com',
+    'rest.vulnweb.com',
     'demo.testfire.net',
     'localhost'
-]);
+];
+const ALLOWED_TEST_HOSTS = new Set(PUBLIC_TEST_HOSTS);
 
 const AR_TO_EN_MAP = {
     'نظام الفحص الأمني الذكي': 'Smart Security Scanning System',
@@ -65,12 +70,13 @@ const AR_TO_EN_MAP = {
     'بدء فحص جديد': 'Start a New Scan',
     'إدخال الهدف': 'Target Input',
     'عنوان الهدف (URL أو IP)': 'Target Address (URL or IP)',
-    'مثال: testphp.vulnweb.com أو 192.168.1.1': 'Example: testphp.vulnweb.com or 192.168.1.1',
+    'مثال: testphp.vulnweb.com أو testhtml5.vulnweb.com أو 192.168.1.1': 'Example: testphp.vulnweb.com, testhtml5.vulnweb.com, or 192.168.1.1',
     'اقتراحات': 'Suggestions',
     'فتح الموقع': 'Open Website',
-    'للمواقع التجريبية فقط. مثال: testphp.vulnweb.com, demo.testfire.net': 'For test sites only. Example: testphp.vulnweb.com, demo.testfire.net',
+    'للمواقع التجريبية الرسمية فقط. أمثلة: testphp.vulnweb.com, testhtml5.vulnweb.com, demo.testfire.net': 'Official test sites only. Examples: testphp.vulnweb.com, testhtml5.vulnweb.com, demo.testfire.net',
     'قواعد فتح الموقع:': 'Website Opening Rules:',
-    'نطاقات تجريبية معتمدة: testphp.vulnweb.com و demo.testfire.net': 'Approved test domains: testphp.vulnweb.com and demo.testfire.net',
+    'نطاقات VulnWeb الرسمية: testphp.vulnweb.com, testhtml5.vulnweb.com, testasp.vulnweb.com, testaspnet.vulnweb.com, rest.vulnweb.com': 'Official VulnWeb domains: testphp.vulnweb.com, testhtml5.vulnweb.com, testasp.vulnweb.com, testaspnet.vulnweb.com, rest.vulnweb.com',
+    'نطاق Altoro Mutual الرسمي: demo.testfire.net': 'Official Altoro Mutual domain: demo.testfire.net',
     'مسموح localhost و 127.0.0.1': 'Allowed localhost and 127.0.0.1',
     'عناوين الشبكات الخاصة فقط: 10.x.x.x و 192.168.x.x و 172.16-31.x.x': 'Private network IPs only: 10.x.x.x, 192.168.x.x, and 172.16-31.x.x',
     'أهداف سريعة للتجربة:': 'Quick Test Targets:',
@@ -2836,12 +2842,7 @@ function setTarget(target) {
 }
 
 function suggestTargets() {
-    const suggestions = [
-        'testphp.vulnweb.com',
-        'demo.testfire.net',
-        'localhost',
-        '127.0.0.1'
-    ];
+    const suggestions = [...PUBLIC_TEST_HOSTS, '127.0.0.1'];
 
     const randomTarget = suggestions[Math.floor(Math.random() * suggestions.length)];
     setTarget(randomTarget);

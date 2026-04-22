@@ -23,6 +23,10 @@ SCAN_TYPES = ("fast", "normal", "slow")
 
 ALLOWED_TEST_HOSTS = (
     "testphp.vulnweb.com",
+    "testhtml5.vulnweb.com",
+    "testasp.vulnweb.com",
+    "testaspnet.vulnweb.com",
+    "rest.vulnweb.com",
     "demo.testfire.net",
     "localhost",
 )

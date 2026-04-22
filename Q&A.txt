@@ -27,6 +27,14 @@ ALLOWED TARGETS (Built-in Whitelist)
   -----------------------------|----------------------------------
   testphp.vulnweb.com          | Intentionally vulnerable PHP app
                                | (by Acunetix — safe to test)
+  testhtml5.vulnweb.com        | Intentionally vulnerable HTML5 app
+                               | (by Acunetix — safe to test)
+  testasp.vulnweb.com          | Intentionally vulnerable ASP app
+                               | (by Acunetix — safe to test)
+  testaspnet.vulnweb.com       | Intentionally vulnerable ASP.NET app
+                               | (by Acunetix — safe to test)
+  rest.vulnweb.com             | Intentionally vulnerable REST API
+                               | (by Acunetix — safe to test)
   demo.testfire.net            | Intentionally vulnerable Java app
                                | (by Altoro Mutual — safe to test)
   localhost                    | Your own machine
@@ -63,6 +71,10 @@ HOW TO ADD A NEW ALLOWED TARGET
 
     ALLOWED_TEST_HOSTS = (
         "testphp.vulnweb.com",
+        "testhtml5.vulnweb.com",
+        "testasp.vulnweb.com",
+        "testaspnet.vulnweb.com",
+        "rest.vulnweb.com",
         "demo.testfire.net",
         "localhost",
     )
@@ -71,6 +83,10 @@ HOW TO ADD A NEW ALLOWED TARGET
 
     ALLOWED_TEST_HOSTS = (
         "testphp.vulnweb.com",
+        "testhtml5.vulnweb.com",
+        "testasp.vulnweb.com",
+        "testaspnet.vulnweb.com",
+        "rest.vulnweb.com",
         "demo.testfire.net",
         "localhost",
         "your-own-lab-domain.com",   <-- add here
