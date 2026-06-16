@@ -39,8 +39,8 @@ const PUBLIC_TEST_HOSTS = [
     'testasp.vulnweb.com',
     'testaspnet.vulnweb.com',
     'rest.vulnweb.com',
-    'demo.testfire.net',
-    'localhost'
+    'www.cic-cairo.edu.eg',
+    'www.youm7.com'
 ];
 const ALLOWED_TEST_HOSTS = new Set(PUBLIC_TEST_HOSTS);
 
@@ -73,11 +73,11 @@ const AR_TO_EN_MAP = {
     'مثال: testphp.vulnweb.com أو testhtml5.vulnweb.com أو 192.168.1.1': 'Example: testphp.vulnweb.com, testhtml5.vulnweb.com, or 192.168.1.1',
     'اقتراحات': 'Suggestions',
     'فتح الموقع': 'Open Website',
-    'للمواقع التجريبية الرسمية فقط. أمثلة: testphp.vulnweb.com, testhtml5.vulnweb.com, demo.testfire.net': 'Official test sites only. Examples: testphp.vulnweb.com, testhtml5.vulnweb.com, demo.testfire.net',
+    'للمواقع التجريبية الرسمية فقط. أمثلة: testphp.vulnweb.com, testhtml5.vulnweb.com, www.cic-cairo.edu.eg': 'Official test sites only. Examples: testphp.vulnweb.com, testhtml5.vulnweb.com, www.cic-cairo.edu.eg',
     'قواعد فتح الموقع:': 'Website Opening Rules:',
     'نطاقات VulnWeb الرسمية: testphp.vulnweb.com, testhtml5.vulnweb.com, testasp.vulnweb.com, testaspnet.vulnweb.com, rest.vulnweb.com': 'Official VulnWeb domains: testphp.vulnweb.com, testhtml5.vulnweb.com, testasp.vulnweb.com, testaspnet.vulnweb.com, rest.vulnweb.com',
-    'نطاق Altoro Mutual الرسمي: demo.testfire.net': 'Official Altoro Mutual domain: demo.testfire.net',
-    'مسموح localhost و 127.0.0.1': 'Allowed localhost and 127.0.0.1',
+    'نطاق CIC Cairo الرسمي: www.cic-cairo.edu.eg': 'Official CIC Cairo domain: www.cic-cairo.edu.eg',
+    'نطاق اليوم السابع: www.youm7.com': 'Youm7 domain: www.youm7.com',
     'عناوين الشبكات الخاصة فقط: 10.x.x.x و 192.168.x.x و 172.16-31.x.x': 'Private network IPs only: 10.x.x.x, 192.168.x.x, and 172.16-31.x.x',
     'أهداف سريعة للتجربة:': 'Quick Test Targets:',
     'أدوات الفحص': 'Scanning Tools',
@@ -168,6 +168,10 @@ const AR_TO_EN_MAP = {
     'ذكاء اصطناعي': 'Artificial intelligence',
     'وضع آمن': 'Safe mode',
     'للاستخدام الأخلاقي فقط': 'For ethical use only',
+    'بصمة تقنية': 'Technology fingerprinting',
+    'اكتشاف مكدس الخادم': 'Server stack discovery',
+    'مراجعة التعرضات': 'Exposure review',
+    'تحليل بصمة تقنيات الويب والخوادم والإضافات الظاهرة': 'Analyze web technology fingerprint, servers, and visible plugins',
     'وحدات متعددة': 'Multiple modules',
     'قابل للتخصيص': 'Customizable',
     'إدارة متقدمة': 'Advanced management',
@@ -297,7 +301,21 @@ const AR_TO_EN_MAP = {
     'بانتظار سجل الفحص لحساب أحدث الاتجاهات.': 'Awaiting scan history to calculate the latest trend.',
     'الأهداف المصرح بها فقط': 'Authorized targets only',
     'يفضل استخدام بيئات تجريبية أو خاصة': 'Prefer demo, staging, or owned environments',
-    'راجع التوصيات قبل المعالجة': 'Review recommendations before remediation'
+    'راجع التوصيات قبل المعالجة': 'Review recommendations before remediation',
+    'اختر الكل': 'Select All',
+    'إلغاء الكل': 'Deselect All',
+    'أداة فحص الشبكات والمنافذ الأكثر شهرة في العالم. تكشف عن الأجهزة والخدمات النشطة.':
+        'The world’s most popular network and port scanning tool. Detects active devices and services.',
+
+    'أداة اكتشاف واستغلال ثغرات حقن SQL. تدعم 6 أنواع من قواعد البيانات.':
+        'SQL injection detection and exploitation tool. Supports 6 database types.',
+
+    'أداة بصمة تقنية تحدد مكونات التطبيق والخادم والإعدادات المكشوفة.':
+        'Technology fingerprinting tool that identifies application components, server technologies, and exposed configurations.',
+    'AI Penetration — نظام الفحص الأمني الذكي. جميع الحقوق محفوظة.':
+        'AI Penetration — Intelligent Security Scanning System. All rights reserved.',
+    'اختر أداة لعرض نتائجها':
+        'Select a tool to view its results...',
 };
 
 const EN_TO_AR_MAP = Object.fromEntries(
@@ -696,6 +714,34 @@ async function ensureAuthenticatedPage() {
             redirectToLogin();
             return false;
         }
+        // Check 7-day free trial
+        if (session.user) {
+            if (session.user.trial_expired) {
+                const currentPath = window.location.pathname;
+                if (!currentPath.startsWith('/pricing')) {
+                    window.location.href = '/pricing/?expired=true';
+                    return false;
+                }
+            } else if (session.user.trial_days_remaining !== undefined) {
+                const trialBadge = document.getElementById('trialDaysBadge');
+                if (trialBadge) {
+                    trialBadge.style.display = 'inline-flex';
+                    const isAr = (localStorage.getItem('ai_pen_locale') || 'ar') === 'ar';
+                    let arText = '';
+                    const days = session.user.trial_days_remaining;
+                    if (days >= 3 && days <= 10) {
+                        arText = `تبقى ${days} أيام مجانية`;
+                    } else if (days > 10 || days === 0) {
+                        arText = `تبقى ${days} يوم مجاني`;
+                    } else if (days === 2) {
+                        arText = 'تبقى يومان مجانيان';
+                    } else if (days === 1) {
+                        arText = 'تبقى يوم مجاني واحد';
+                    }
+                    trialBadge.innerHTML = `<i class="fas fa-gift"></i><span>${isAr ? arText : `${days} Days Free Left`}</span>`;
+                }
+            }
+        }
         return true;
     } catch (error) {
         console.error('Authentication check failed:', error);
@@ -878,8 +924,8 @@ function animateCounter(el, target, duration = 1400) {
 
 function initAnimatedCounters() {
     const targets = [
-        { id: 'totalScans',  val: null, live: true },
-        { id: 'toolsCount',  val: '4',  live: false },
+        { id: 'totalScans', val: null, live: true },
+        { id: 'toolsCount', val: '4', live: false },
     ];
 
     const observer = new IntersectionObserver((entries) => {
@@ -1543,24 +1589,42 @@ function extractQuickFindings(tool, parsedData) {
 }
 
 function completeScan(scanData) {
-    // حفظ النتائج
-    scanResults = scanData;
+    try {
+        // حفظ النتائج
+        scanResults = scanData;
 
-    // إعداد واجهة النتائج
-    prepareResultsUI(scanData);
+        // إعداد واجهة النتائج
+        prepareResultsUI(scanData);
 
-    // إعادة تمكين الأزرار
-    resetScanUI();
+        // إعادة تمكين الأزرار
+        resetScanUI();
 
-    // إظهار النتائج
-    document.getElementById('progressSection').style.display = 'none';
-    document.getElementById('resultsSection').style.display = 'block';
-    document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+        // إظهار النتائج
+        document.getElementById('progressSection').style.display = 'none';
+        document.getElementById('resultsSection').style.display = 'block';
+        document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
 
-    // تحديث السجل
-    loadHistory();
+        // تحديث السجل
+        loadHistory();
 
-    showToast('اكتمال', 'تم الانتهاء من الفحص بنسجاح', 'success');
+        showToast('اكتمال', 'تم الانتهاء من الفحص بنجاح', 'success');
+    } catch (error) {
+        console.error('CRITICAL ERROR in completeScan:', error);
+        
+        // Show exactly what caused the UI to break
+        document.getElementById('rawOutput').textContent = 'UI Render Error: ' + error.stack;
+        
+        // Fallback UI reset so it doesn't freeze
+        resetScanUI();
+        document.getElementById('progressSection').style.display = 'none';
+        
+        Swal.fire({
+            icon: 'error',
+            title: 'خطأ في عرض النتائج',
+            text: 'حدث خطأ غير متوقع أثناء معالجة بيانات الفحص. تم حفظ النتائج لكن فشل عرضها في الواجهة.',
+            footer: '<span style="font-size: 12px; color: gray;">' + error.message + '</span>'
+        });
+    }
 }
 
 function prepareResultsUI(scanData) {
@@ -1755,92 +1819,245 @@ function updateNextActions(scanData) {
     `;
 }
 
-function updateDetails(scanData) {
-    const container = document.getElementById('resultsAccordion');
-    let html = '';
-    let accordionId = 0;
+// ─── Severity order helper ────────────────────────────────────────────────────
+const SEVERITY_ORDER = { critical: 0, high: 1, medium: 2, low: 3, info: 4 };
 
-    for (const [tool, data] of Object.entries(scanData.results || {})) {
-        if (data) {
-            accordionId++;
-            const normalizedTool = normalizeToolKey(tool);
-            const toolName = getToolName(normalizedTool);
-            const icon = getToolIcon(normalizedTool);
-            const status = data.status || 'unknown';
-            const statusText = status === 'completed' ? 'مكتمل' : 'فشل';
-            const statusClass = status === 'completed' ? 'bg-success' : 'bg-danger';
-
-            html += `
-                <div class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" 
-                                data-bs-target="#collapse${accordionId}">
-                            <i class="${icon} me-2"></i>
-                            ${toolName}
-                            <span class="badge ms-2 ${statusClass}">${statusText}</span>
-                        </button>
-                    </h2>
-                    <div id="collapse${accordionId}" class="accordion-collapse collapse">
-                        <div class="accordion-body">
-                            ${formatToolResults(normalizedTool, data)}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-    }
-
-    container.innerHTML = html;
-
-    // فتح أول قسم تلقائياً
-    if (accordionId > 0) {
-        const firstAccordion = document.querySelector('#resultsAccordion .accordion-button');
-        if (firstAccordion) {
-            firstAccordion.classList.remove('collapsed');
-            const target = firstAccordion.getAttribute('data-bs-target');
-            document.querySelector(target).classList.add('show');
-        }
-    }
+function _severityKey(sev) {
+    return (sev || 'info').toString().toLowerCase().trim();
 }
 
+function _severityLabel(sev) {
+    const labels = {
+        critical: { ar: 'حرجة', en: 'Critical', cls: 'finding-critical' },
+        high:     { ar: 'عالية',  en: 'High',     cls: 'finding-high'     },
+        medium:   { ar: 'متوسطة', en: 'Medium',   cls: 'finding-medium'   },
+        low:      { ar: 'منخفضة', en: 'Low',      cls: 'finding-low'      },
+        info:     { ar: 'معلوماتي', en: 'Info',   cls: 'finding-info'     },
+    };
+    return labels[_severityKey(sev)] || labels.info;
+}
+
+// ─── Risk mapping for open ports ─────────────────────────────────────────────
+function _portSeverity(port) {
+    const p = String(port);
+    if (['21', '23', '3389', '445', '139', '1433', '1521', '5432'].includes(p)) return 'high';
+    if (['22', '25', '110', '143', '8080', '8443'].includes(p))                  return 'medium';
+    if (['80', '443', '8000', '8888'].includes(p))                               return 'low';
+    return 'info';
+}
+
+function _portDesc(port, service) {
+    const svc = service || 'unknown';
+    const descriptions = {
+        '21':   'FTP service is exposed. FTP transmits credentials and data in clear-text, making it susceptible to interception and credential theft.',
+        '22':   `SSH service (${svc}) is accessible. Ensure key-based authentication is enforced and password authentication is disabled.`,
+        '23':   'Telnet service is exposed. Telnet transmits all data including credentials in clear-text; this service should be disabled immediately.',
+        '25':   'SMTP mail service is exposed. Verify relay restrictions to prevent use as an open mail relay.',
+        '80':   'Unencrypted HTTP service is reachable. All traffic over this port is transmitted in clear-text.',
+        '110':  'POP3 mail retrieval service is exposed on a clear-text port.',
+        '143':  'IMAP mail service is exposed on a clear-text port.',
+        '443':  'HTTPS service is reachable. Verify TLS configuration, certificate validity, and cipher strength.',
+        '445':  'SMB/Windows File Sharing is exposed. This port is associated with ransomware propagation and lateral movement attacks.',
+        '139':  'NetBIOS session service is exposed, which may leak host information and enable lateral movement.',
+        '3389': 'Remote Desktop Protocol (RDP) is exposed to the network. RDP is a frequent target for brute-force and ransomware attacks.',
+        '8080': 'Alternate HTTP service is accessible. Ensure it is not an unprotected management or proxy interface.',
+        '8443': 'Alternate HTTPS service is accessible. Verify it is not an unprotected management interface.',
+        '1433': 'Microsoft SQL Server port is exposed. Database services should never be directly accessible from external networks.',
+        '1521': 'Oracle database port is exposed. Database services should never be directly accessible from external networks.',
+        '5432': 'PostgreSQL database port is exposed. Database services should never be directly accessible from external networks.',
+    };
+    return descriptions[String(port)] || `Network service "${svc}" is running on port ${port}. Verify this service is intentionally exposed.`;
+}
+
+// ─── Harvest all findings into a normalized array ────────────────────────────
+function _harvestFindings(results) {
+    const seenTitles = new Set();
+    const findings = [];
+
+    function add(title, description, severity, category) {
+        const key = title.toLowerCase().replace(/\s+/g, ' ').trim();
+        if (seenTitles.has(key)) return;
+        seenTitles.add(key);
+        findings.push({ title, description, severity: _severityKey(severity), category });
+    }
+
+    for (const [tool, data] of Object.entries(results || {})) {
+        if (!data || data.status !== 'completed') continue;
+        const parsed = data.parsed || {};
+        const norm = normalizeToolKey(tool);
+
+        // ── Open ports ──
+        if (norm === 'nmap') {
+            (parsed.open_ports || []).forEach(p => {
+                const sev = _portSeverity(p.port);
+                const svc = p.service || 'unknown';
+                const ver = p.version ? ` (${p.version})` : '';
+                add(
+                    `Open Port ${p.port}/TCP — ${svc}${ver}`,
+                    _portDesc(p.port, svc),
+                    sev,
+                    'network'
+                );
+            });
+        }
+
+        // ── Web vulnerabilities ──
+        if (norm === 'owaspzap') {
+            const alerts = parsed.alerts || [];
+            if (alerts.length) {
+                alerts.forEach(a => {
+                    const risk = (a.risk || 'medium').toLowerCase();
+                    const sev = risk === 'high' ? 'high'
+                              : risk === 'medium' ? 'medium'
+                              : risk === 'low' ? 'low'
+                              : 'info';
+                    const desc = a.description
+                        ? a.description
+                        : 'This security weakness was identified during the web application assessment. Review the affected endpoint and apply appropriate mitigations.';
+                    const sol = a.solution ? `\n\nRecommended fix: ${a.solution}` : '';
+                    add(a.name, desc + sol, sev, 'web');
+                });
+            } else {
+                (parsed.vulnerabilities || []).forEach(v => {
+                    add(v, 'This security weakness was identified during the web application assessment.', 'medium', 'web');
+                });
+            }
+        }
+
+        // ── SQL injection ──
+        if (norm === 'sqlmap') {
+            if (parsed.vulnerable) {
+                const param = parsed.parameter ? ` in parameter "${parsed.parameter}"` : '';
+                const dbms  = parsed.dbms ? ` The backend database engine appears to be ${parsed.dbms}.` : '';
+                add(
+                    'SQL Injection Vulnerability Detected',
+                    `The application is vulnerable to SQL injection${param}.${dbms} An attacker can exploit this flaw to read, modify, or delete database records, bypass authentication, and potentially execute commands on the server.`,
+                    'critical',
+                    'injection'
+                );
+            } else {
+                // Only add a positive finding if explicitly clean
+                add(
+                    'No SQL Injection Vulnerabilities Detected',
+                    'Tested input vectors did not exhibit SQL injection behavior. Continue to apply parameterized queries and input validation as a defense-in-depth measure.',
+                    'info',
+                    'injection'
+                );
+            }
+        }
+
+        // ── Technology fingerprints ──
+        if (norm === 'whatweb') {
+            const fingerprints = parsed.fingerprints || [];
+            const count = Number(parsed.fingerprint_count || fingerprints.length || 0);
+            if (count > 0) {
+                const fpList = fingerprints.length
+                    ? fingerprints.join(', ')
+                    : 'See raw output for details';
+                add(
+                    `Technology Stack Exposed (${count} component${count !== 1 ? 's' : ''} identified)`,
+                    `The following technologies were identified from publicly observable response headers, error pages, and metadata: ${fpList}. Exposing software names and version numbers aids attackers in identifying known vulnerabilities. Consider suppressing server banners and version disclosures.`,
+                    'low',
+                    'disclosure'
+                );
+            }
+        }
+    }
+
+    // Sort by severity order
+    findings.sort((a, b) => (SEVERITY_ORDER[a.severity] ?? 99) - (SEVERITY_ORDER[b.severity] ?? 99));
+    return findings;
+}
+
+// ─── Category icons & labels ─────────────────────────────────────────────────
+function _categoryMeta(cat) {
+    const map = {
+        network:     { icon: 'fas fa-network-wired', label: 'Network Exposure'      },
+        web:         { icon: 'fas fa-globe-americas', label: 'Web Security'          },
+        injection:   { icon: 'fas fa-syringe',        label: 'Injection'             },
+        disclosure:  { icon: 'fas fa-eye',            label: 'Information Disclosure'},
+    };
+    return map[cat] || { icon: 'fas fa-shield-alt', label: 'Security Finding' };
+}
+
+// ─── Main render ─────────────────────────────────────────────────────────────
+function updateDetails(scanData) {
+    const container = document.getElementById('resultsAccordion');
+    const findings = _harvestFindings(scanData.results);
+
+    if (!findings.length) {
+        container.innerHTML = `
+            <div class="unified-findings-empty">
+                <i class="fas fa-check-circle text-success fa-2x mb-3"></i>
+                <p class="mb-0">No security findings were identified during this assessment.</p>
+            </div>`;
+        return;
+    }
+
+    // Group by severity for the count badge row
+    const counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0 };
+    findings.forEach(f => { counts[f.severity] = (counts[f.severity] || 0) + 1; });
+
+    const severityRow = ['critical','high','medium','low','info']
+        .filter(s => counts[s] > 0)
+        .map(s => {
+            const label = _severityLabel(s);
+            return `<span class="finding-count-badge ${label.cls}">${counts[s]} ${label.en}</span>`;
+        }).join('');
+
+    const cardsHtml = findings.map((f, i) => {
+        const label    = _severityLabel(f.severity);
+        const catMeta  = _categoryMeta(f.category);
+        const descHtml = f.description
+            .split(/\n+/)
+            .filter(Boolean)
+            .map(para => `<p class="finding-description">${para}</p>`)
+            .join('');
+
+        return `
+            <div class="unified-finding-card ${label.cls}" id="ufind-${i}">
+                <div class="ufind-header">
+                    <span class="ufind-severity-badge ${label.cls}">${label.en}</span>
+                    <i class="${catMeta.icon} ufind-cat-icon" title="${catMeta.label}"></i>
+                    <span class="ufind-title">${f.title}</span>
+                </div>
+                <div class="ufind-body">${descHtml}</div>
+            </div>`;
+    }).join('');
+
+    container.innerHTML = `
+        <div class="unified-findings-wrapper">
+            <div class="unified-findings-header">
+                <div class="uf-title-row">
+                    <i class="fas fa-list-ul me-2"></i>
+                    <strong>Security Findings</strong>
+                    <span class="uf-total-badge">${findings.length} total</span>
+                </div>
+                <div class="uf-severity-counts">${severityRow}</div>
+            </div>
+            <div class="unified-findings-list">${cardsHtml}</div>
+        </div>`;
+}
+
+// Keep these for raw-output button compatibility (still used in Raw tab)
 function formatToolResults(tool, data) {
     let html = '';
-
-    if (data.error) {
-        html += `<div class="alert alert-danger">${data.error}</div>`;
-    }
-
-    if (data.parsed) {
-        html += formatParsedData(tool, data.parsed);
-    }
-
+    if (data.error) html += `<div class="alert alert-danger">${data.error}</div>`;
+    if (data.parsed) html += formatParsedData(tool, data.parsed);
     if (data.raw && data.raw.length > 0 && data.raw !== 'No data') {
-        html += `
-            <div class="mt-3">
-                <button class="btn btn-sm btn-outline-secondary" onclick="showRawOutput('${tool}')">
-                    <i class="fas fa-code me-1"></i>عرض النتائج الخام
-                </button>
-            </div>
-        `;
+        html += `<div class="mt-3"><button class="btn btn-sm btn-outline-secondary" onclick="showRawOutput('${tool}')"><i class="fas fa-code me-1"></i>عرض النتائج الخام</button></div>`;
     }
-
     return html || '<p>لا توجد بيانات لعرضها</p>';
 }
 
 function formatParsedData(tool, parsedData) {
     switch (tool) {
-        case 'nmap':
-            return formatNmapData(parsedData);
-        case 'owaspzap':
-            return formatOWASPZapData(parsedData);
-        case 'sqlmap':
-            return formatSQLMapData(parsedData);
-        case 'whatweb':
-            return formatWhatWebData(parsedData);
-        case 'metasploit':
-            return formatMetasploitData(parsedData);
-        default:
-            return '<p>بيانات غير معروفة</p>';
+        case 'nmap':      return formatNmapData(parsedData);
+        case 'owaspzap':  return formatOWASPZapData(parsedData);
+        case 'sqlmap':    return formatSQLMapData(parsedData);
+        case 'whatweb':   return formatWhatWebData(parsedData);
+        case 'metasploit':return formatMetasploitData(parsedData);
+        default:          return '<p>بيانات غير معروفة</p>';
     }
 }
 
@@ -1970,6 +2187,7 @@ function parseAIReportSections(reportText) {
         .forEach(line => {
             const normalized = line.toLowerCase();
 
+            // English fallback checks
             if (normalized.startsWith('executive summary:')) {
                 currentSection = 'executive';
                 const content = line.slice('Executive Summary:'.length).trim();
@@ -1997,8 +2215,29 @@ function parseAIReportSections(reportText) {
                 return;
             }
 
-            const cleaned = line.replace(/^[-*]\s*/, '');
-            sections[currentSection].push(cleaned);
+            // New Arabic Markdown Headers checks
+            if (normalized.includes('المُلخص التنفيذي') || normalized.includes('الملخص التنفيذي')) {
+                currentSection = 'executive';
+                return;
+            }
+            if (normalized.includes('تحليل الثغرات') || normalized.includes('المنافذ والخدمات') || normalized.includes('سيناريو الهجوم')) {
+                currentSection = 'issues';
+                return;
+            }
+            if (normalized.includes('خطة المعالجة') || normalized.includes('توصيات الأمن')) {
+                currentSection = 'actions';
+                return;
+            }
+            if (normalized.includes('ملاحظة:')) {
+                sections.notes.push(line.replace(/.*ملاحظة:\s*/i, ''));
+                return;
+            }
+
+            // Clean markdown formatting like `**`, `-`, `*`, `###` but preserve some structure
+            const cleaned = line.replace(/^#+\s*/, '').replace(/^[-*]\s*/, '').replace(/\*\*/g, '');
+            if (cleaned) {
+                sections[currentSection].push(cleaned);
+            }
         });
 
     return sections;
@@ -2018,9 +2257,12 @@ function updateAIAnalysis(scanData) {
     const issueLines = parsedReport.issues.length > 0
         ? parsedReport.issues
         : heuristicAnalysis.patterns;
+        
+    // Fix: recommendations is an object { offensive, defensive } now
+    const combinedRecs = [...(recommendations.offensive || []), ...(recommendations.defensive || [])];
     const actionLines = parsedReport.actions.length > 0
         ? parsedReport.actions
-        : recommendations.slice(0, 3).map(rec => rec.title);
+        : combinedRecs.slice(0, 3).map(rec => rec.title);
 
     analysisContainer.innerHTML = `
         <div class="ai-section-content">
@@ -2093,155 +2335,221 @@ function generateAIAnalysis(scanData) {
 
 function updateRecommendations(scanData) {
     const container = document.getElementById('recommendationsList');
-    const recommendations = generateRecommendations(scanData);
+    const groupedRecs = generateRecommendations(scanData);
 
     let html = '';
-    recommendations.forEach((rec, index) => {
-        html += `
-            <div class="recommendation-item ${rec.priority}">
-                <div class="recommendation-header">
-                    <div class="recommendation-title">
-                        <span class="recommendation-number">${index + 1}</span>
-                        ${rec.title}
+
+    // Helper to render a group of recommendations
+    const renderGroup = (title, icon, color, recs) => {
+        if (!recs || recs.length === 0) return '';
+        
+        let groupHtml = `
+            <div class="recommendation-group mb-4">
+                <h4 class="mb-3" style="color: ${color}; display: flex; align-items: center; gap: 8px;">
+                    <i class="${icon}"></i> ${title}
+                </h4>
+                <div class="recommendation-list">
+        `;
+        
+        recs.forEach((rec, index) => {
+            groupHtml += `
+                <div class="recommendation-item ${rec.priority} mb-3" style="border-left: 4px solid ${color}; padding: 15px; background: rgba(15, 23, 42, 0.4); border-radius: 8px;">
+                    <div class="recommendation-header d-flex justify-content-between align-items-center mb-2">
+                        <div class="recommendation-title fw-bold">
+                            <span class="badge bg-secondary me-2">${index + 1}</span>
+                            ${rec.title}
+                        </div>
+                        <span class="badge ${rec.priority === 'high' ? 'bg-danger' : rec.priority === 'medium' ? 'bg-warning' : 'bg-info'}">
+                            ${rec.priority === 'high' ? 'عالي' : rec.priority === 'medium' ? 'متوسط' : 'منخفض'}
+                        </span>
                     </div>
-                    <span class="recommendation-priority ${rec.priority}">
-                        ${rec.priority === 'high' ? 'High' : rec.priority === 'medium' ? 'Medium' : 'Low'}
-                    </span>
-                </div>
-                <div class="recommendation-meta">
-                    <span class="recommendation-chip">Owner: ${rec.owner}</span>
-                    <span class="recommendation-chip">Effort: ${rec.effort}</span>
-                    <span class="recommendation-chip">Status: ${rec.status}</span>
-                </div>
-                <div class="recommendation-description">
-                    ${rec.description}
-                </div>
-                <div class="recommendation-why">
-                    <strong>Why it matters:</strong> ${rec.why}
-                </div>
-                ${rec.steps ? `
-                    <div class="recommendation-steps">
-                        <div class="recommendation-steps-title">Implementation Steps:</div>
-                        ${rec.steps.map((step, i) => `
-                            <div class="step-item">
-                                <div class="step-number">${i + 1}</div>
-                                <div class="step-content">${step}</div>
-                            </div>
-                        `).join('')}
+                    
+                    <div class="recommendation-meta mb-2" style="font-size: 0.85em; color: #94a3b8;">
+                        <span class="me-3"><i class="fas fa-user-shield me-1"></i> ${rec.owner}</span>
+                        <span class="me-3"><i class="fas fa-hammer me-1"></i> ${rec.effort}</span>
+                        <span><i class="fas fa-tasks me-1"></i> ${rec.status}</span>
                     </div>
-                ` : ''}
+                    
+                    <div class="recommendation-description mb-2 text-light">
+                        <p class="mb-1">${rec.description}</p>
+                    </div>
+                    
+                    <div class="recommendation-why mb-2" style="font-size: 0.9em; color: #cbd5e1;">
+                        <strong>السبب:</strong> ${rec.why}
+                    </div>
+                    
+                    ${rec.steps ? `
+                        <div class="recommendation-steps mt-3 p-3" style="background: rgba(0,0,0,0.2); border-radius: 6px;">
+                            <div class="fw-bold mb-2">خطوات التنفيذ:</div>
+                            <ol class="mb-0 ps-3" style="font-size: 0.9em; color: #e2e8f0;">
+                                ${rec.steps.map(step => `<li class="mb-1">${step}</li>`).join('')}
+                            </ol>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        });
+        
+        groupHtml += `
+                </div>
             </div>
         `;
-    });
+        return groupHtml;
+    };
+
+    html += renderGroup('التوصيات الهجومية (Offensive)', 'fas fa-ghost', '#dc3545', groupedRecs.offensive);
+    html += renderGroup('التوصيات الدفاعية (Defensive)', 'fas fa-shield-alt', '#10b981', groupedRecs.defensive);
+
+    if (!html) {
+        html = '<div class="alert alert-info text-center">لا توجد توصيات متاحة حالياً.</div>';
+    }
 
     container.innerHTML = html;
 }
 
 function generateRecommendations(scanData) {
-    const recommendations = [];
+    const offensive = [];
+    const defensive = [];
     const stats = calculateStatistics(scanData);
 
-    // General recommendations remain English-only regardless of UI language.
+    // --- Defensive Recommendations (Protection, Hardening, Fixes) ---
+    
     if (stats.openPorts > 0) {
-        recommendations.push({
-            title: 'Close Unnecessary Ports',
-            description: 'Unused open ports expand the attack surface and should be removed from exposure.',
+        defensive.push({
+            title: 'إغلاق المنافذ غير الضرورية (Close Unnecessary Ports)',
+            description: 'المنافذ المفتوحة تزيد من مساحة الهجوم ويجب إغلاقها أو تقييد الوصول إليها بصلاحيات محددة فقط.',
             priority: stats.riskLevel === 'high' ? 'high' : 'medium',
-            why: 'Exposed services are often the first foothold for reconnaissance, brute force attempts, and exploit delivery.',
-            effort: 'Medium',
-            owner: 'Infrastructure',
-            status: 'Open',
+            why: 'الخدمات المكشوفة هي النقطة الأولى للمهاجمين لإجراء استطلاع للمنافذ ومحاولات اختراق الأنظمة.',
+            effort: 'متوسط (Medium)',
+            owner: 'مطور البنية التحتية (Infrastructure)',
+            status: 'مفتوح (Open)',
             steps: [
-                'Identify open ports that are no longer required by the application or host.',
-                'Restrict or close them using host and network firewall rules.',
-                'Disable the underlying services where they are not operationally necessary.'
+                'التعرف على المنافذ المفتوحة التي لم تعد مطلوبة للتطبيق أو الخادم.',
+                'تقييد الوصول أو إغلاقها باستخدام جدار الحماية (Firewall).',
+                'إيقاف الخدمات المرتبطة غير الضرورية.'
             ]
         });
     }
 
     if (stats.vulnerabilities > 0) {
-        recommendations.push({
-            title: 'Patch the Identified Vulnerabilities',
-            description: 'The detected findings may be exploitable and should be remediated in priority order.',
+        defensive.push({
+            title: 'تطبيق التحديثات الأمنية وتصحيح الثغرات المكتشفة (Patch Vulnerabilities)',
+            description: 'الثغرات المكتشفة قد تكون قابلة للاستغلال ويجب معالجتها بحسب الأولوية.',
             priority: 'high',
-            why: 'Leaving known web findings unresolved increases the likelihood of direct exploitation and chained attacks.',
-            effort: 'Medium',
-            owner: 'Application Security',
-            status: 'In Review',
+            why: 'ترك الثغرات بدون تصحيح يزيد من احتمالية التعرض للاختراق المباشر وتسريب البيانات والمعلومات.',
+            effort: 'متوسط (Medium)',
+            owner: 'دفاع التطبيق (AppSec)',
+            status: 'قيد المراجعة (In Review)',
             steps: [
-                'Review the OWASPZap findings to understand affected paths and risk levels.',
-                'Apply available security updates and framework patches.',
-                'Tighten server configuration to reduce unnecessary exposure.'
+                'مراجعة الثغرات المكتشفة لفهم مستوى المخاطرة وتأثيرها.',
+                'تطبيق التحديثات الأمنية المتوفرة عبر الإطارات التابعة للتطبيق.',
+                'تقييد تكوين الخادم لتقليل التعرض المباشر.'
             ]
         });
     }
 
     const whatwebCount = getWhatWebCount(scanData);
     if (whatwebCount > 0) {
-        recommendations.push({
-            title: 'Review WhatWeb Fingerprints',
-            description: 'WhatWeb detected exposed technologies and headers that should be validated against hardening baselines.',
+        defensive.push({
+            title: 'مراجعة البصمات التقنية وتقليل بصمة التقنيات المستخدمة (Review & Reduce Fingerprints)',
+            description: 'أظهر الفحص معلومات عن التقنيات المستخدمة والإصدارات الخاصة، ويجب تقليل هذه التفاصيل للحماية من الاستغلالات الموجهة.',
             priority: whatwebCount > 3 ? 'high' : 'medium',
-            why: 'Stack fingerprinting helps attackers choose targeted exploits when outdated or weak components are exposed.',
-            effort: 'Medium',
-            owner: 'AppSec',
-            status: 'Open',
+            why: 'تسريب تفاصيل التقنيات المستخدمة والإصدارات يمنح المهاجمين معرفة مسبقة تساعدهم في اختيار أدوات اختراق محددة.',
+            effort: 'متوسط (Medium)',
+            owner: 'دفاع التطبيق (AppSec)',
+            status: 'مفتوح (Open)',
             steps: [
-                'Inventory detected technologies and their versions.',
-                'Patch outdated components and remove unnecessary technology disclosures.',
-                'Harden headers and server configuration to reduce passive fingerprint leakage.'
+                'إحصاء التقنيات والإصدارات التي ظهرت من خلال الفحص.',
+                'تحديث التقنيات القديمة وإيقاف تسريب معلومات الخادم (Server Headers).',
+                'تعزيز إعدادات الخادم لتقليل الاستجابة بتفاصيل البصمة التقنية.'
             ]
         });
     }
 
     if (scanData.results?.sqlmap?.parsed?.vulnerable) {
-        recommendations.push({
-            title: 'Remediate the SQL Injection Risk',
-            description: 'SQL injection exposure can allow attackers to access, alter, or exfiltrate database content.',
+        defensive.push({
+            title: 'علاج خطر حقن قواعد البيانات (Remediate SQL Injection)',
+            description: 'خطر الحقن قد يسمح للمهاجمين بالوصول غير المصرح له إلى قاعدة البيانات وعرض البيانات وسحبها.',
             priority: 'high',
-            why: 'SQL injection remains one of the fastest paths to data compromise and privilege escalation.',
-            effort: 'High',
-            owner: 'Backend Engineering',
-            status: 'Open',
+            why: 'حقن SQL تعتبر من أسرع وسائل تسريب البيانات وزيادة الصلاحيات للمستخدم.',
+            effort: 'عالي (High)',
+            owner: 'مطور البنية الخلفية (Backend Engineering)',
+            status: 'مفتوح (Open)',
             steps: [
-                'Use parameterized queries or prepared statements throughout the data access layer.',
-                'Enforce strict server-side input validation and output handling.',
-                'Reduce database account privileges to the minimum required scope.'
+                'استخدام استعلامات البيانات المُجمّعة (Parameterized Queries) بشكل رئيسي.',
+                'فرض قيود تحقق المدخلات للبيانات ومعالجتها بشكل آمن قبل الإدخال لقاعدة البيانات.',
+                'تقليل صلاحيات حسابات قاعدة البيانات لأدنى حد ممكن لعمل النظام.'
             ]
         });
     }
 
-    recommendations.push({
-        title: 'Strengthen Firewall Controls',
-        description: 'Firewall policy should limit exposure to only the ports and sources that are operationally required.',
+    defensive.push({
+        title: 'تعزيز إعدادات جدار الحماية (Strengthen Firewall Controls)',
+        description: 'يجب أن يقيد جدار الحماية الوصول للخادم للخدمات والمنافذ اللازمة فقط لعمل النظام.',
         priority: 'medium',
-        why: 'Network filtering reduces unnecessary exposure and limits the blast radius of future vulnerabilities.',
-        effort: 'Low',
-        owner: 'Infrastructure',
-        status: 'Planned',
+        why: 'تقييد الاتصالات يقلل من المساحة الجانبية للمهاجمين عند محاولة استغلال ثغرات جانبية.',
+        effort: 'منخفض (Low)',
+        owner: 'مطور البنية التحتية (Infrastructure)',
+        status: 'مُخَطط (Planned)',
         steps: [
-            'Enable a host-based or network firewall on the target environment.',
-            'Allow only required inbound services and trusted source ranges.',
-            'Review firewall logs regularly for unexpected connection attempts.'
+            'تفعيل جدار الحماية المبني على الخادم (Host-based Firewall).',
+            'السماح فقط بالشبكات الموثوقة والخدمات التي تتطلب توصيل خارجي.',
+            'مراجعة سجلات جدار الحماية باستمرار للبحث عن محاولات اختراق أو اتصالات غير متوقعة.'
         ]
     });
 
-    recommendations.push({
-        title: 'Maintain Reliable Backups',
-        description: 'A tested backup and recovery process reduces the impact of compromise, corruption, and operational failure.',
-        priority: 'low',
-        why: 'Recovery capability is essential when prevention fails or remediation introduces unintended side effects.',
-        effort: 'Medium',
-        owner: 'Operations',
-        status: 'Planned',
+    // --- Offensive Recommendations (Simulated Attacks, Active Probing, Verifications) ---
+
+    offensive.push({
+        title: 'تنفيذ اختبار اختراق داخلي وحجب الهجمات (Implement Active Penetration Testing)',
+        description: 'إجراء محاكاة فعلية للهجمات (Active Scanning) للتأكد من فاعلية الإجراءات الدفاعية وإمكانية استغلال الثغرات المُبلغ عنها.',
+        priority: 'high',
+        why: 'يُساعد التحليل الهجومي المتقدم في التحقق من فعالية التحديثات ويبرز نقاط ضعف لا يتم اكتشافها إلا بدمج الثغرات وتوصيلها (Chaining Exploits).',
+        effort: 'عالي (High)',
+        owner: 'فريق الاختراق (Red Team)',
+        status: 'مُخَطط (Planned)',
         steps: [
-            'Define and automate a backup schedule that matches business requirements.',
-            'Test restoration workflows so recovery time is predictable.',
-            'Store backup copies in a secure and isolated location.'
+            'محاكاة استغلال الثغرات عبر بيئات مراقبة لمعرفة مدى إمكانية الوصول.',
+            'التأكد من تجاوز آليات الدفاع والتحقق من الاستجابة الأمنية (WAF Bypass).',
+            'ربط الثغرات الصغيرة لمعرفة قدرة المهاجم على تنفيذ هجمات مركبة.'
         ]
     });
 
-    return recommendations;
+    if (scanData.results?.sqlmap?.parsed?.vulnerable) {
+        offensive.push({
+            title: 'تقييم تسريب قواعد البيانات (Database Exfiltration Assessment)',
+            description: 'القيام بسيناريو عمليات سحب للبيانات من خلال الحقن واختبار القدرة على الحصول على صلاحيات عالية داخل قواعد البيانات.',
+            priority: 'high',
+            why: 'يعطي تقييم سحب البيانات صورة أوضح لمديات الخسارة وحجم الضرر المتوقع في حالة الاختراق الكامل.',
+            effort: 'عالي (High)',
+            owner: 'فريق الاختراق (Red Team)',
+            status: 'مفتوح (Open)',
+            steps: [
+                'محاولة سحب جزئي لبيانات الجداول الحساسة ككلمات المرور (Dump hashes).',
+                'تقييم صلاحيات حقن SQL الحالية لاستغلال وظائف النظام (OS-Shell).',
+                'قياس مدى قدرة أنظمة الكشف (IDS/IPS) على التفطن لعمليات استخراج البيانات.'
+            ]
+        });
+    }
+
+    if (stats.openPorts > 0) {
+        offensive.push({
+            title: 'اختبار كسر كلمات المرور للخدمات (Service Brute Force Simulation)',
+            description: 'بما أن هناك منافذ مفتوحة، قد تكون هناك خدمات تسمح بتجربة تسجيل الدخول. نفذ اختبار اختراق للقوة العمياء (Brute Force) للتحقق من قوة كلمات المرور وضعفها.',
+            priority: 'medium',
+            why: 'الاستغلال المباشر للخدمات غالبا ما يعتمد على استغلال ضعف كلمات المرور الافتراضية والسهلة.',
+            effort: 'متوسط (Medium)',
+            owner: 'فريق الاختراق (Red Team)',
+            status: 'قيد المراجعة (In Review)',
+            steps: [
+                'تحديد الخدمات التي تطلب مُصادقة (مثل SSH، FTP، أو لوحات تحكم الويب).',
+                'تنفيذ هجمات القوة العمياء عبر قوائم كلمات مرور شائعة وخاصة بالمكونات.',
+                'التحقق من تفعيل آليات حظر تسجيل الدخول المكرر وإيقاف حسابات المستخدم المؤقت (Rate Limiting/Account Lockout).'
+            ]
+        });
+    }
+
+    return { offensive, defensive };
 }
 
 function updateSecurityChart(scanData) {
@@ -2919,152 +3227,49 @@ async function downloadReport() {
     }
 
     try {
-        const selectedFormat = document.getElementById('reportFormat')?.value || 'txt';
-        const reportContent = generateReportContent(scanResults, selectedFormat);
-        const exportConfig = getExportConfig(selectedFormat);
+        showToast('تصدير', 'جاري إنشاء ملف PDF...', 'info');
 
-        const blob = new Blob([reportContent], { type: exportConfig.mimeType });
-        const url = window.URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `scan-report-${scanResults.task_id}.${exportConfig.extension}`;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
+        const safeTaskId = encodeURIComponent(scanResults.task_id);
+        const response = await apiFetch(`/api/scan/${safeTaskId}/report.pdf`, {
+            method: 'GET',
+            headers: {
+                Accept: 'application/pdf'
+            }
+        });
 
-        showToast('تحميل', 'تم بدء تحميل التقرير', 'success');
+        if (!response.ok) {
+            let errorMessage = 'حدث خطأ أثناء تصدير ملف PDF';
+            try {
+                const errorPayload = await response.clone().json();
+                if (errorPayload?.error) {
+                    errorMessage = errorPayload.error;
+                }
+            } catch (_ignored) {
+                // Keep the translated fallback message above.
+            }
+            throw new Error(errorMessage);
+        }
+
+        const reportBlob = await response.blob();
+        if (!reportBlob || reportBlob.size === 0) {
+            throw new Error('تم إنشاء ملف PDF فارغ. يرجى المحاولة مرة أخرى.');
+        }
+
+        const reportUrl = URL.createObjectURL(reportBlob);
+        const downloadLink = document.createElement('a');
+        downloadLink.href = reportUrl;
+        downloadLink.download = `ai-pen-report-${scanResults.task_id}.pdf`;
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+        window.setTimeout(() => URL.revokeObjectURL(reportUrl), 1000);
+
+        showToast('تحميل', 'تم إكمال تحميل التقرير (PDF) بنجاح', 'success');
+
     } catch (error) {
-        console.error('Error downloading report:', error);
-        showError('فشل إنشاء التقرير');
+        console.error('Error downloading PDF report:', error);
+        showError(error.message || 'حدث خطأ أثناء تصدير ملف PDF');
     }
-}
-
-function getExportConfig(format) {
-    switch (format) {
-        case 'json':
-            return { extension: 'json', mimeType: 'application/json' };
-        case 'summary':
-            return { extension: 'txt', mimeType: 'text/plain' };
-        case 'technical':
-            return { extension: 'txt', mimeType: 'text/plain' };
-        default:
-            return { extension: 'txt', mimeType: 'text/plain' };
-    }
-}
-
-function generateReportContent(scanData, format = 'txt') {
-    if (format === 'json') {
-        return JSON.stringify({
-            target: scanData.target,
-            task_id: scanData.task_id,
-            created_at: scanData.created_at,
-            completed_at: scanData.completed_at,
-            summary: calculateStatistics(scanData),
-            ai_report: scanData.ai_report || '',
-            recommendations: generateRecommendations(scanData),
-            results: scanData.results || {}
-        }, null, 2);
-    }
-
-    if (format === 'summary') {
-        return generateExecutiveSummaryReport(scanData);
-    }
-
-    if (format === 'technical') {
-        return generateTechnicalReport(scanData, true);
-    }
-
-    return generateTechnicalReport(scanData, false);
-}
-
-function generateExecutiveSummaryReport(scanData) {
-    const stats = calculateStatistics(scanData);
-    const actions = generateRecommendations(scanData).slice(0, 3);
-    let report = `Executive Security Summary\n`;
-    report += `==========================\n\n`;
-    report += `Target: ${scanData.target}\n`;
-    report += `Scan ID: ${scanData.task_id}\n`;
-    report += `Date: ${formatHistoryDate(new Date())}\n`;
-    report += `Risk Score: ${stats.riskPercentage}%\n`;
-    report += `Confidence Score: ${stats.confidenceScore}%\n`;
-    report += `Completion Score: ${stats.completionScore}%\n`;
-    report += `Total Findings: ${stats.findingsTotal}\n\n`;
-    report += `Priority Actions\n`;
-    report += `---------------\n`;
-    actions.forEach((rec, index) => {
-        report += `${index + 1}. ${rec.title}\n`;
-        report += `   Owner: ${rec.owner} | Effort: ${rec.effort} | Status: ${rec.status}\n`;
-    });
-    if (scanData.ai_report) {
-        report += `\nAI Briefing\n`;
-        report += `-----------\n`;
-        report += `${scanData.ai_report}\n`;
-    }
-    return report;
-}
-
-function generateTechnicalReport(scanData, includeRawResults) {
-    let report = `Technical Security Scan Report - AI Penetration System\n`;
-    report += `=====================================================\n\n`;
-    report += `Target: ${scanData.target}\n`;
-    report += `Scan ID: ${scanData.task_id}\n`;
-    report += `Date: ${formatHistoryDate(new Date())}\n\n`;
-
-    report += `Results Summary\n`;
-    report += `---------------\n`;
-    const stats = calculateStatistics(scanData);
-    const riskLabel = `${stats.riskLevel.charAt(0).toUpperCase()}${stats.riskLevel.slice(1)}`;
-    report += `• Open Ports: ${stats.openPorts}\n`;
-    report += `• Web Findings: ${stats.vulnerabilities}\n`;
-    report += `• Risk Level: ${riskLabel}\n`;
-    report += `• Risk Score: ${stats.riskPercentage}%\n`;
-    report += `• Confidence Score: ${stats.confidenceScore}%\n`;
-    report += `• Completion Score: ${stats.completionScore}%\n\n`;
-
-    report += `Tool Details\n`;
-    report += `------------\n`;
-    for (const [tool, data] of Object.entries(scanData.results || {})) {
-        report += `\n${getToolName(tool)}\n`;
-        if (data.error) {
-            report += `  Error: ${data.error}\n`;
-        } else if (tool === 'nmap' && data.parsed?.open_ports) {
-            data.parsed.open_ports.forEach(port => {
-                report += `  • Port ${port.port}/TCP - ${port.service || 'Unknown'}\n`;
-            });
-        } else if (tool === 'owaspzap') {
-            report += `  • Vulnerability Count: ${data.parsed?.count || 0}\n`;
-        } else if (tool === 'whatweb') {
-            report += `  • Fingerprint Count: ${data.parsed?.fingerprint_count || data.parsed?.issue_count || 0}\n`;
-        } else if (tool === 'sqlmap') {
-            report += `  • SQL Injection Exposure: ${data.parsed?.vulnerable ? 'Potentially Vulnerable' : 'Not Detected'}\n`;
-        }
-
-        if (includeRawResults && data.raw) {
-            report += `  Raw Output:\n${data.raw}\n`;
-        }
-    }
-
-    report += `\nRecommendations\n`;
-    report += `---------------\n`;
-    const recommendations = generateRecommendations(scanData);
-    recommendations.forEach((rec, index) => {
-        report += `${index + 1}. ${rec.title}\n`;
-        report += `   ${rec.description}\n`;
-        report += `   Why: ${rec.why}\n`;
-        report += `   Owner: ${rec.owner} | Effort: ${rec.effort} | Status: ${rec.status}\n`;
-    });
-
-    if (scanData.ai_report) {
-        report += `\nAI Report\n`;
-        report += `---------\n`;
-        report += `${scanData.ai_report}\n`;
-    }
-
-    report += `\n=====================================================\n`;
-    report += `This report was generated by AI Penetration System\n`;
-    report += `For academic and ethical use only\n`;
-    return report;
 }
 
 function refreshHistory() {

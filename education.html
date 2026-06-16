@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-locale="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="i18n-page-title" content="edu.page.title">
+    <meta name="description" content="دليل استخدام AI Penetration - تعلم كيفية فحص أنظمتك خطوة بخطوة">
+    <title>AI Penetration - دليل الاستخدام</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        :root {
+            --sky: #0ea5e9;
+            --sky-glow: rgba(14,165,233,0.25);
+            --emerald: #10b981;
+            --violet: #8b5cf6;
+            --gold: #f59e0b;
+            --card-bg: rgba(15, 23, 42, 0.75);
+            --card-border: rgba(14,165,233,0.18);
+            --radius: 20px;
+        }
+        body { font-family: 'Cairo', sans-serif; background: #050d1f; min-height: 100vh; color: rgba(255,255,255,0.8); }
+
+        /* ── Navbar ── */
+        .pn-navbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(5,13,31,0.85); backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.85rem 0;
+        }
+        .pn-brand { font-size: 1.25rem; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+        .pn-brand i { color: var(--sky); font-size: 1.4rem; }
+        .lang-pill {
+            background: rgba(14,165,233,0.12); border: 1px solid rgba(14,165,233,0.3);
+            color: var(--sky); border-radius: 40px; padding: 0.35rem 1rem;
+            font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+        }
+        .lang-pill:hover { background: rgba(14,165,233,0.25); }
+        .nav-links a {
+            color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem;
+            font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 8px; transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.06); }
+        .btn-nav-cta {
+            background: linear-gradient(135deg, var(--sky), #1e40af);
+            color: #fff !important; border-radius: 40px; padding: 0.4rem 1.1rem !important;
+            font-weight: 700 !important;
+        }
+
+        /* ── Hero ── */
+        .edu-hero { padding: 5rem 0 4rem; position: relative; overflow: hidden; }
+        .edu-hero::before {
+            content: ''; position: absolute; top: -30%; left: 30%;
+            width: 600px; height: 600px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(139,92,246,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(139,92,246,0.12); border: 1px solid rgba(139,92,246,0.3);
+            color: #a78bfa; border-radius: 40px; padding: 0.35rem 1.1rem;
+            font-size: 0.85rem; font-weight: 700; margin-bottom: 1.5rem;
+        }
+        .edu-hero h1 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 1rem; }
+        .edu-hero h1 span { background: linear-gradient(135deg, var(--sky), var(--violet)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .edu-hero p { color: rgba(255,255,255,0.55); font-size: 1.05rem; max-width: 600px; }
+        .hero-stats { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+        .hero-stat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px; padding: 1rem 1.5rem; text-align: center; }
+        .hero-stat .hs-num { font-size: 1.6rem; font-weight: 800; color: var(--sky); }
+        .hero-stat .hs-lbl { font-size: 0.8rem; color: rgba(255,255,255,0.45); margin-top: 0.15rem; }
+
+        /* ── Layout ── */
+        .edu-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; align-items: start; }
+        @media (max-width: 900px) { .edu-layout { grid-template-columns: 1fr; } }
+
+        /* ── Sidebar ── */
+        .edu-sidebar {
+            position: sticky; top: 80px; background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border); border-radius: var(--radius); padding: 1.5rem; overflow: hidden;
+        }
+        .edu-sidebar::before {
+            content: ''; position: absolute; top: 0; inset-inline-start: 0; width: 3px; height: 100%;
+            background: linear-gradient(180deg, var(--sky), var(--violet));
+        }
+        .sidebar-title { color: #fff; font-weight: 800; font-size: 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem; }
+        .sidebar-title i { color: var(--sky); }
+        .sidebar-link {
+            display: flex; align-items: center; gap: 0.6rem; text-decoration: none;
+            color: rgba(255,255,255,0.5); font-size: 0.875rem; font-weight: 600;
+            padding: 0.6rem 0.75rem; border-radius: 10px; transition: 0.2s; margin-bottom: 0.2rem;
+        }
+        .sidebar-link:hover, .sidebar-link.active { color: #fff; background: rgba(14,165,233,0.1); }
+        .sidebar-link.active { color: var(--sky); }
+        .sidebar-link .sl-num {
+            width: 22px; height: 22px; background: rgba(14,165,233,0.15); border-radius: 6px;
+            display: flex; align-items: center; justify-content: center; font-size: 0.72rem; color: var(--sky); flex-shrink: 0;
+        }
+        .sidebar-link.active .sl-num { background: var(--sky); color: #fff; }
+        .sidebar-divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 1rem 0; }
+        .sidebar-link-ext { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: rgba(255,255,255,0.45); font-size: 0.83rem; font-weight: 600; padding: 0.45rem 0.75rem; border-radius: 10px; transition: 0.2s; }
+        .sidebar-link-ext:hover { color: var(--sky); }
+
+        /* ── Steps ── */
+        .step-card {
+            background: var(--card-bg); backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border); border-radius: var(--radius);
+            padding: 2rem; margin-bottom: 1.25rem; position: relative; overflow: hidden;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .step-card::before {
+            content: ''; position: absolute; top: 0; inset-inline-start: 0;
+            width: 4px; height: 100%; background: linear-gradient(180deg, var(--sky), var(--violet));
+        }
+        .step-card:hover { border-color: rgba(14,165,233,0.4); box-shadow: 0 12px 30px -8px rgba(0,0,0,0.4); }
+        .step-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+        .step-num {
+            width: 44px; height: 44px; background: linear-gradient(135deg, var(--sky), var(--violet));
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 1rem; color: #fff; flex-shrink: 0;
+        }
+        .step-title { font-size: 1.2rem; font-weight: 800; color: #fff; margin: 0; line-height: 1.3; }
+        .step-subtitle { font-size: 0.82rem; color: rgba(255,255,255,0.4); margin: 0.15rem 0 0; }
+        .step-body { color: rgba(255,255,255,0.65); font-size: 0.92rem; line-height: 1.75; margin-bottom: 1rem; }
+        .step-body a { color: var(--sky); text-decoration: none; }
+        .step-body a:hover { text-decoration: underline; }
+        .step-alert {
+            border-radius: 12px; padding: 0.85rem 1.1rem; font-size: 0.88rem; display: flex; gap: 0.75rem; align-items: flex-start;
+        }
+        .step-alert.info { background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.25); color: rgba(147,210,255,0.9); }
+        .step-alert.warn { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.25); color: rgba(253,211,111,0.9); }
+        .step-alert.success { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.25); color: rgba(110,231,183,0.9); }
+        .step-alert i { margin-top: 2px; flex-shrink: 0; }
+        .step-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .tag { background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.2); color: var(--sky); border-radius: 8px; padding: 0.2rem 0.65rem; font-size: 0.78rem; font-weight: 700; }
+        .tag.violet { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.25); color: #a78bfa; }
+        .tag.emerald { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.25); color: var(--emerald); }
+        .tag.gold { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.25); color: var(--gold); }
+
+        /* ── Tools Grid ── */
+        .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem; }
+        @media (max-width: 480px) { .tools-grid { grid-template-columns: 1fr; } }
+        .tool-tile {
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 12px; padding: 1rem; display: flex; align-items: flex-start; gap: 0.75rem;
+        }
+        .tool-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+        .tool-name { font-weight: 700; font-size: 0.88rem; color: #fff; }
+        .tool-desc { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.1rem; }
+
+        /* ── Contact ── */
+        .contact-card {
+            background: linear-gradient(135deg, rgba(14,165,233,0.1), rgba(139,92,246,0.08));
+            border: 1px solid rgba(14,165,233,0.25); border-radius: var(--radius); padding: 2rem;
+            margin-top: 1rem;
+        }
+        .contact-title { color: #fff; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.4rem; }
+        .contact-desc { color: rgba(255,255,255,0.5); font-size: 0.88rem; margin-bottom: 1.25rem; }
+        .contact-btn { display: inline-flex; align-items: center; gap: 0.5rem; border-radius: 40px; padding: 0.65rem 1.25rem; font-weight: 700; font-size: 0.88rem; text-decoration: none; margin-bottom: 0.5rem; transition: 0.2s; margin-left: 0.5rem; }
+        [dir="rtl"] .contact-btn { margin-left: 0; margin-right: 0.5rem; }
+        .btn-wa { background: #25D366; color: #fff; }
+        .btn-wa:hover { opacity: 0.9; color: #fff; }
+        .btn-ph { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); }
+        .btn-ph:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+        /* ── Progress bar for steps ── */
+        .step-progress { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 2rem; overflow-x: auto; padding-bottom: 0.5rem; }
+        .sp-step { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+        .sp-dot { width: 28px; height: 28px; border-radius: 50%; background: rgba(14,165,233,0.15); border: 2px solid rgba(14,165,233,0.3); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--sky); }
+        .sp-dot.done { background: var(--sky); border-color: var(--sky); color: #fff; }
+        .sp-line { width: 30px; height: 2px; background: rgba(14,165,233,0.2); flex-shrink: 0; }
+
+        /* ── Footer ── */
+        .pn-footer { text-align: center; padding: 3rem 0 2rem; color: rgba(255,255,255,0.35); font-size: 0.85rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        .pn-footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+        .pn-footer a:hover { color: var(--sky); }
+    </style>
+</head>
+<body>
+
+<!-- ── Floating Back Button ── -->
+<a href="/" class="floating-back" id="backBtn">
+    <i class="fas fa-arrow-right"></i> <span data-i18n="nav.home">الرئيسية</span>
+</a>
+
+<style>
+    .floating-back {
+        position: fixed; top: 1.5rem; inset-inline-start: 1.5rem; z-index: 100;
+        background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1); border-radius: 40px;
+        padding: 0.5rem 1rem; color: #fff; text-decoration: none;
+        display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.9rem;
+        transition: 0.2s;
+    }
+    .floating-back:hover { background: rgba(14,165,233,0.2); border-color: rgba(14,165,233,0.4); color: #fff; }
+    [dir="ltr"] .floating-back i { transform: rotate(180deg); }
+</style>
+
+<!-- ── Hero ── -->
+<section class="edu-hero">
+    <div class="container">
+        <div class="hero-eyebrow">
+            <i class="fas fa-graduation-cap"></i>
+            <span data-i18n="edu.eyebrow">دليل الاستخدام</span>
+        </div>
+        <h1><span data-i18n="edu.hero.title">تعلم اكتشاف الثغرات</span><br><span data-i18n="edu.hero.title2"> بخطوات عملية بسيطة</span></h1>
+        <p data-i18n="edu.hero.desc">دليل شامل يأخذك من التسجيل حتى تحليل نتائج الفحص الأمني خطوة بخطوة.</p>
+        <div class="hero-stats">
+            <div class="hero-stat"><div class="hs-num">7</div><div class="hs-lbl" data-i18n="edu.stat.steps">خطوات</div></div>
+            <div class="hero-stat"><div class="hs-num">4</div><div class="hs-lbl" data-i18n="edu.stat.tools">أدوات فحص</div></div>
+            <div class="hero-stat"><div class="hs-num">7</div><div class="hs-lbl" data-i18n="edu.stat.free">أيام مجاناً</div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Main Content ── -->
+<section class="pb-5">
+    <div class="container">
+
+        <!-- Step Progress -->
+        <div class="step-progress mb-3 d-none d-md-flex">
+            <div class="sp-step"><div class="sp-dot done">1</div></div>
+            <div class="sp-line"></div>
+            <div class="sp-step"><div class="sp-dot done">2</div></div>
+            <div class="sp-line"></div>
+            <div class="sp-step"><div class="sp-dot">3</div></div>
+            <div class="sp-line"></div>
+            <div class="sp-step"><div class="sp-dot">4</div></div>
+            <div class="sp-line"></div>
+            <div class="sp-step"><div class="sp-dot">5</div></div>
+            <div class="sp-line"></div>
+            <div class="sp-step"><div class="sp-dot">6</div></div>
+            <div class="sp-line"></div>
+            <div class="sp-step"><div class="sp-dot">7</div></div>
+        </div>
+
+        <div class="edu-layout">
+            <!-- Sidebar -->
+            <aside class="edu-sidebar">
+                <div class="sidebar-title"><i class="fas fa-list"></i> <span data-i18n="edu.toc">محتويات الدليل</span></div>
+                <a href="#step1" class="sidebar-link active"><div class="sl-num">1</div> <span data-i18n="edu.step1.nav">إنشاء حساب</span></a>
+                <a href="#step2" class="sidebar-link"><div class="sl-num">2</div> <span data-i18n="edu.step2.nav">تسجيل الدخول</span></a>
+                <a href="#step3" class="sidebar-link"><div class="sl-num">3</div> <span data-i18n="edu.step3.nav">إدخال الهدف</span></a>
+                <a href="#step4" class="sidebar-link"><div class="sl-num">4</div> <span data-i18n="edu.step4.nav">اختيار الأدوات</span></a>
+                <a href="#step5" class="sidebar-link"><div class="sl-num">5</div> <span data-i18n="edu.step5.nav">تشغيل الفحص</span></a>
+                <a href="#step6" class="sidebar-link"><div class="sl-num">6</div> <span data-i18n="edu.step6.nav">فهم النتائج</span></a>
+                <a href="#step7" class="sidebar-link"><div class="sl-num">7</div> <span data-i18n="edu.step7.nav">التواصل والدعم</span></a>
+                <hr class="sidebar-divider">
+                <a href="/pricing/" class="sidebar-link-ext"><i class="fas fa-tag" style="color:var(--sky);width:20px;text-align:center;"></i> <span data-i18n="nav.pricing">الأسعار</span></a>
+                <a href="/signup/" class="sidebar-link-ext"><i class="fas fa-user-plus" style="color:var(--emerald);width:20px;text-align:center;"></i> <span data-i18n="nav.signup">حساب مجاني</span></a>
+            </aside>
+
+            <!-- Steps -->
+            <div class="steps-content">
+
+                <!-- Step 1 -->
+                <div id="step1" class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">1</div>
+                        <div>
+                            <h2 class="step-title" data-i18n="edu.step1.title">إنشاء حساب جديد</h2>
+                            <p class="step-subtitle" data-i18n="edu.step1.sub">التسجيل المجاني · 2 دقيقة</p>
+                        </div>
+                    </div>
+                    <p class="step-body">
+                        <span data-i18n="edu.step1.body">قم بزيارة صفحة</span>
+                        <a href="/signup/" data-i18n="edu.step1.link">التسجيل</a>
+                        <span data-i18n="edu.step1.body2">وأدخل اسمك الكامل، بريدك الإلكتروني، وكلمة مرور قوية. التسجيل مجاني تماماً بدون رمز وصول. ستحصل تلقائياً على فترة تجريبية 7 أيام.</span>
+                    </p>
+                    <div class="step-alert info">
+                        <i class="fas fa-envelope"></i>
+                        <span data-i18n="edu.step1.alert">📧 ستصلك رسالة ترحيب على بريدك الإلكتروني تتضمن تفاصيل اشتراكك.</span>
+                    </div>
+                    <div class="step-tags">
+                        <span class="tag emerald" data-i18n="edu.tag.free">مجاني</span>
+                        <span class="tag" data-i18n="edu.tag.quick">سريع</span>
+                        <span class="tag" data-i18n="edu.tag.no.code">لا يتطلب رمز وصول</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div id="step2" class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">2</div>
+                        <div>
+                            <h2 class="step-title" data-i18n="edu.step2.title">تسجيل الدخول</h2>
+                            <p class="step-subtitle" data-i18n="edu.step2.sub">الوصول الآمن · 30 ثانية</p>
+                        </div>
+                    </div>
+                    <p class="step-body">
+                        <span data-i18n="edu.step2.body">استخدم البريد الإلكتروني وكلمة المرور للدخول إلى</span>
+                        <a href="/login/" data-i18n="edu.step2.link">صفحة تسجيل الدخول</a>.
+                        <span data-i18n="edu.step2.body2">بعد الدخول، ستنتقل تلقائياً إلى لوحة التحكم.</span>
+                    </p>
+                    <div class="step-alert success">
+                        <i class="fas fa-shield-check"></i>
+                        <span data-i18n="edu.step2.alert">الجلسة محمية تلقائياً. لا تحتاج إعادة تسجيل الدخول بشكل متكرر.</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div id="step3" class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">3</div>
+                        <div>
+                            <h2 class="step-title" data-i18n="edu.step3.title">إدخال هدف الفحص</h2>
+                            <p class="step-subtitle" data-i18n="edu.step3.sub">تحديد الهدف · 1 دقيقة</p>
+                        </div>
+                    </div>
+                    <p class="step-body" data-i18n="edu.step3.body">في لوحة التحكم، اكتب عنوان الهدف (مثل testphp.vulnweb.com أو عنوان IP). النظام يسمح بفحص أي هدف مع تحذير أخلاقي واضح.</p>
+                    <div class="step-alert warn">
+                        <i class="fas fa-gavel"></i>
+                        <span><strong data-i18n="edu.step3.warn.title">تنبيه قانوني:</strong> <span data-i18n="edu.step3.warn.body">لا تفحص أي نظام دون إذن كتابي صريح من مالكه. الاستخدام غير المصرح به مخالف للقانون.</span></span>
+                    </div>
+                    <div class="step-tags">
+                        <span class="tag gold">testphp.vulnweb.com</span>
+                        <span class="tag gold">demo.testfire.net</span>
+                        <span class="tag emerald" data-i18n="edu.tag.safe">أهداف آمنة للتجربة</span>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div id="step4" class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">4</div>
+                        <div>
+                            <h2 class="step-title" data-i18n="edu.step4.title">اختيار أدوات الفحص</h2>
+                            <p class="step-subtitle" data-i18n="edu.step4.sub">4 أدوات احترافية متاحة</p>
+                        </div>
+                    </div>
+                    <p class="step-body" data-i18n="edu.step4.body">اختر من بين الأدوات المتاحة. يمكنك اختيار أداة واحدة أو أكثر بحسب نوع الفحص الذي تريده.</p>
+                    <div class="tools-grid">
+                        <div class="tool-tile">
+                            <div class="tool-icon" style="background:rgba(14,165,233,0.15);color:var(--sky);"><i class="fas fa-network-wired"></i></div>
+                            <div><div class="tool-name">Nmap</div><div class="tool-desc" data-i18n="edu.tool.nmap">فحص المنافذ والخدمات</div></div>
+                        </div>
+                        <div class="tool-tile">
+                            <div class="tool-icon" style="background:rgba(239,68,68,0.15);color:#f87171;"><i class="fas fa-spider"></i></div>
+                            <div><div class="tool-name">OWASP ZAP</div><div class="tool-desc" data-i18n="edu.tool.zap">ثغرات تطبيقات الويب</div></div>
+                        </div>
+                        <div class="tool-tile">
+                            <div class="tool-icon" style="background:rgba(245,158,11,0.15);color:var(--gold);"><i class="fas fa-database"></i></div>
+                            <div><div class="tool-name">SQLMap</div><div class="tool-desc" data-i18n="edu.tool.sqlmap">اكتشاف حقن SQL</div></div>
+                        </div>
+                        <div class="tool-tile">
+                            <div class="tool-icon" style="background:rgba(139,92,246,0.15);color:var(--violet);"><i class="fas fa-fingerprint"></i></div>
+                            <div><div class="tool-name">WhatWeb</div><div class="tool-desc" data-i18n="edu.tool.whatweb">بصمة تقنيات الموقع</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div id="step5" class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">5</div>
+                        <div>
+                            <h2 class="step-title" data-i18n="edu.step5.title">تشغيل الفحص</h2>
+                            <p class="step-subtitle" data-i18n="edu.step5.sub">بدء التحليل الأمني</p>
+                        </div>
+                    </div>
+                    <p class="step-body" data-i18n="edu.step5.body">اضغط على زر "بدء الفحص". ستظهر شاشة تقدم توضح المرحلة الحالية ونسبة الإنجاز. يمكنك إلغاء الفحص في أي وقت.</p>
+                    <div class="step-alert info">
+                        <i class="fas fa-clock"></i>
+                        <span data-i18n="edu.step5.alert">وقت الفحص يتراوح بين 3–15 دقيقة حسب الأدوات المختارة وسرعة الشبكة.</span>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div id="step6" class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">6</div>
+                        <div>
+                            <h2 class="step-title" data-i18n="edu.step6.title">فهم النتائج</h2>
+                            <p class="step-subtitle" data-i18n="edu.step6.sub">تحليل وتقارير ذكية</p>
+                        </div>
+                    </div>
+                    <p class="step-body" data-i18n="edu.step6.body">بعد الانتهاء، ستظهر النتائج في تبويبات: الملخص (درجة الخطورة والإحصائيات)، التفاصيل (نتائج كل أداة)، تحليل الذكاء الاصطناعي (توصيات هجومية ودفاعية)، وتقارير قابلة للتصدير.</p>
+                    <div class="tools-grid" style="grid-template-columns:1fr 1fr 1fr; gap:0.5rem;">
+                        <div class="tool-tile" style="padding:0.75rem;">
+                            <div class="tool-icon" style="background:rgba(239,68,68,0.15);color:#f87171;font-size:0.85rem;width:30px;height:30px;border-radius:8px;"><i class="fas fa-exclamation-triangle"></i></div>
+                            <div><div class="tool-name" style="font-size:0.8rem;" data-i18n="edu.result.critical">حرج</div></div>
+                        </div>
+                        <div class="tool-tile" style="padding:0.75rem;">
+                            <div class="tool-icon" style="background:rgba(245,158,11,0.15);color:var(--gold);font-size:0.85rem;width:30px;height:30px;border-radius:8px;"><i class="fas fa-exclamation-circle"></i></div>
+                            <div><div class="tool-name" style="font-size:0.8rem;" data-i18n="edu.result.medium">متوسط</div></div>
+                        </div>
+                        <div class="tool-tile" style="padding:0.75rem;">
+                            <div class="tool-icon" style="background:rgba(16,185,129,0.15);color:var(--emerald);font-size:0.85rem;width:30px;height:30px;border-radius:8px;"><i class="fas fa-info-circle"></i></div>
+                            <div><div class="tool-name" style="font-size:0.8rem;" data-i18n="edu.result.low">منخفض</div></div>
+                        </div>
+                    </div>
+                    <p class="step-body mt-3" data-i18n="edu.step6.pdf">يمكنك تحميل التقرير الكامل بصيغة PDF بالنقر على زر "تحميل تقرير PDF" في نهاية الفحص.</p>
+                </div>
+
+                <!-- Step 7 -->
+                <div id="step7" class="step-card">
+                    <div class="step-header">
+                        <div class="step-num">7</div>
+                        <div>
+                            <h2 class="step-title" data-i18n="edu.step7.title">التواصل والدعم</h2>
+                            <p class="step-subtitle" data-i18n="edu.step7.sub">دعم فوري على مدار الساعة</p>
+                        </div>
+                    </div>
+                    <p class="step-body" data-i18n="edu.step7.body">للتواصل مع فريق الدعم الفني أو الاستفسار عن أي شيء، تواصل معنا عبر أي من القنوات التالية:</p>
+                    <div class="contact-card">
+                        <div class="contact-title" data-i18n="edu.contact.title">فريق الدعم الفني</div>
+                        <div class="contact-desc" data-i18n="edu.contact.desc">متاح للإجابة على استفساراتك وحل أي مشكلة تقنية</div>
+                        <div class="flex-wrap d-flex gap-2">
+                            <a href="https://wa.me/201012568949" target="_blank" class="contact-btn btn-wa">
+                                <i class="fab fa-whatsapp"></i> <span>01012568949</span>
+                            </a>
+                            <a href="tel:+201558715284" class="contact-btn btn-ph">
+                                <i class="fas fa-phone"></i> <span>01558715284</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- .steps-content -->
+        </div><!-- .edu-layout -->
+    </div>
+</section>
+
+<script src="/js/i18n.js"></script>
+<script>
+    // Inject education page translations
+    if (typeof translations !== 'undefined') {
+        const extras = {
+            ar: {
+                "edu.page.title": "AI Penetration - دليل الاستخدام",
+                "edu.eyebrow": "دليل الاستخدام",
+                "edu.hero.title": "تعلم اكتشاف الثغرات",
+                "edu.hero.title2": "بخطوات عملية بسيطة",
+                "edu.hero.desc": "دليل شامل يأخذك من التسجيل حتى تحليل نتائج الفحص الأمني خطوة بخطوة.",
+                "edu.stat.steps": "خطوات", "edu.stat.tools": "أدوات فحص", "edu.stat.free": "أيام مجاناً",
+                "edu.toc": "محتويات الدليل",
+                "edu.step1.nav": "إنشاء حساب", "edu.step2.nav": "تسجيل الدخول",
+                "edu.step3.nav": "إدخال الهدف", "edu.step4.nav": "اختيار الأدوات",
+                "edu.step5.nav": "تشغيل الفحص", "edu.step6.nav": "فهم النتائج", "edu.step7.nav": "التواصل والدعم",
+                "edu.step1.title": "إنشاء حساب جديد", "edu.step1.sub": "التسجيل المجاني · 2 دقيقة",
+                "edu.step1.body": "قم بزيارة صفحة", "edu.step1.link": "التسجيل",
+                "edu.step1.body2": "وأدخل اسمك الكامل، بريدك الإلكتروني، وكلمة مرور قوية. التسجيل مجاني تماماً بدون رمز وصول. ستحصل تلقائياً على فترة تجريبية 7 أيام.",
+                "edu.step1.alert": "📧 ستصلك رسالة ترحيب على بريدك الإلكتروني تتضمن تفاصيل اشتراكك.",
+                "edu.tag.free": "مجاني", "edu.tag.quick": "سريع", "edu.tag.no.code": "لا يتطلب رمز وصول",
+                "edu.step2.title": "تسجيل الدخول", "edu.step2.sub": "الوصول الآمن · 30 ثانية",
+                "edu.step2.body": "استخدم البريد الإلكتروني وكلمة المرور للدخول إلى",
+                "edu.step2.link": "صفحة تسجيل الدخول",
+                "edu.step2.body2": "بعد الدخول، ستنتقل تلقائياً إلى لوحة التحكم.",
+                "edu.step2.alert": "الجلسة محمية تلقائياً. لا تحتاج إعادة تسجيل الدخول بشكل متكرر.",
+                "edu.step3.title": "إدخال هدف الفحص", "edu.step3.sub": "تحديد الهدف · 1 دقيقة",
+                "edu.step3.body": "في لوحة التحكم، اكتب عنوان الهدف (مثل testphp.vulnweb.com أو عنوان IP). النظام يسمح بفحص أي هدف مع تحذير أخلاقي واضح.",
+                "edu.step3.warn.title": "تنبيه قانوني:", "edu.tag.safe": "أهداف آمنة للتجربة",
+                "edu.step3.warn.body": "لا تفحص أي نظام دون إذن كتابي صريح من مالكه. الاستخدام غير المصرح به مخالف للقانون.",
+                "edu.step4.title": "اختيار أدوات الفحص", "edu.step4.sub": "4 أدوات احترافية متاحة",
+                "edu.step4.body": "اختر من بين الأدوات المتاحة. يمكنك اختيار أداة واحدة أو أكثر بحسب نوع الفحص الذي تريده.",
+                "edu.tool.nmap": "فحص المنافذ والخدمات", "edu.tool.zap": "ثغرات تطبيقات الويب",
+                "edu.tool.sqlmap": "اكتشاف حقن SQL", "edu.tool.whatweb": "بصمة تقنيات الموقع",
+                "edu.step5.title": "تشغيل الفحص", "edu.step5.sub": "بدء التحليل الأمني",
+                "edu.step5.body": "اضغط على زر \"بدء الفحص\". ستظهر شاشة تقدم توضح المرحلة الحالية ونسبة الإنجاز. يمكنك إلغاء الفحص في أي وقت.",
+                "edu.step5.alert": "وقت الفحص يتراوح بين 3–15 دقيقة حسب الأدوات المختارة وسرعة الشبكة.",
+                "edu.step6.title": "فهم النتائج", "edu.step6.sub": "تحليل وتقارير ذكية",
+                "edu.step6.body": "بعد الانتهاء، ستظهر النتائج في تبويبات: الملخص (درجة الخطورة والإحصائيات)، التفاصيل (نتائج كل أداة)، تحليل الذكاء الاصطناعي (توصيات هجومية ودفاعية)، وتقارير قابلة للتصدير.",
+                "edu.result.critical": "حرج", "edu.result.medium": "متوسط", "edu.result.low": "منخفض",
+                "edu.step6.pdf": "يمكنك تحميل التقرير الكامل بصيغة PDF بالنقر على زر \"تحميل تقرير PDF\" في نهاية الفحص.",
+                "edu.step7.title": "التواصل والدعم", "edu.step7.sub": "دعم فوري على مدار الساعة",
+                "edu.step7.body": "للتواصل مع فريق الدعم الفني أو الاستفسار عن أي شيء، تواصل معنا عبر أي من القنوات التالية:",
+                "edu.contact.title": "فريق الدعم الفني",
+                "edu.contact.desc": "متاح للإجابة على استفساراتك وحل أي مشكلة تقنية",
+                "nav.home": "الرئيسية", "nav.pricing": "الأسعار", "nav.education": "التعليم",
+            },
+            en: {
+                "edu.page.title": "AI Penetration - User Guide",
+                "edu.eyebrow": "User Guide",
+                "edu.hero.title": "Learn to Discover Vulnerabilities",
+                "edu.hero.title2": "with Simple Practical Steps",
+                "edu.hero.desc": "A comprehensive guide that takes you from registration to analyzing security scan results step by step.",
+                "edu.stat.steps": "Steps", "edu.stat.tools": "Scanning Tools", "edu.stat.free": "Days Free",
+                "edu.toc": "Guide Contents",
+                "edu.step1.nav": "Create Account", "edu.step2.nav": "Login",
+                "edu.step3.nav": "Enter Target", "edu.step4.nav": "Choose Tools",
+                "edu.step5.nav": "Run Scan", "edu.step6.nav": "Understand Results", "edu.step7.nav": "Support",
+                "edu.step1.title": "Create a New Account", "edu.step1.sub": "Free registration · 2 min",
+                "edu.step1.body": "Visit the", "edu.step1.link": "registration page",
+                "edu.step1.body2": "and enter your full name, email, and a strong password. Registration is completely free with no access code. You'll automatically get a 7-day trial.",
+                "edu.step1.alert": "📧 A welcome email will be sent with your subscription details.",
+                "edu.tag.free": "Free", "edu.tag.quick": "Quick", "edu.tag.no.code": "No access code required",
+                "edu.step2.title": "Login", "edu.step2.sub": "Secure access · 30 seconds",
+                "edu.step2.body": "Use your email and password to access the",
+                "edu.step2.link": "login page",
+                "edu.step2.body2": "After login, you'll be redirected to the dashboard automatically.",
+                "edu.step2.alert": "Your session is automatically protected. No need to repeatedly re-login.",
+                "edu.step3.title": "Enter Scan Target", "edu.step3.sub": "Define your target · 1 min",
+                "edu.step3.body": "In the dashboard, enter the target address (e.g. testphp.vulnweb.com or an IP). You can scan any target with a clear ethical warning.",
+                "edu.step3.warn.title": "Legal Warning:", "edu.tag.safe": "Safe practice targets",
+                "edu.step3.warn.body": "Do not scan any system without explicit written permission from its owner. Unauthorized use is illegal.",
+                "edu.step4.title": "Choose Scanning Tools", "edu.step4.sub": "4 professional tools available",
+                "edu.step4.body": "Choose from the available tools. You can select one or more depending on the type of scan you need.",
+                "edu.tool.nmap": "Port & service scanning", "edu.tool.zap": "Web app vulnerabilities",
+                "edu.tool.sqlmap": "SQL injection detection", "edu.tool.whatweb": "Technology fingerprinting",
+                "edu.step5.title": "Run the Scan", "edu.step5.sub": "Start security analysis",
+                "edu.step5.body": "Click the \"Start Scan\" button. A progress screen will show the current phase and completion percentage. You can cancel at any time.",
+                "edu.step5.alert": "Scan time ranges from 3–15 minutes depending on selected tools and network speed.",
+                "edu.step6.title": "Understand Results", "edu.step6.sub": "Smart analysis & reports",
+                "edu.step6.body": "After completion, results appear in tabs: Summary (severity score, stats), Details (each tool's results), AI Analysis (offensive & defensive recommendations), and exportable reports.",
+                "edu.result.critical": "Critical", "edu.result.medium": "Medium", "edu.result.low": "Low",
+                "edu.step6.pdf": "Download the full report as PDF by clicking \"Download PDF Report\" at the end of the scan.",
+                "edu.step7.title": "Support & Contact", "edu.step7.sub": "Instant 24/7 support",
+                "edu.step7.body": "To contact the technical support team or inquire about anything, reach us through any of the following channels:",
+                "edu.contact.title": "Technical Support Team",
+                "edu.contact.desc": "Available to answer your queries and resolve any technical issue",
+                "nav.home": "Home", "nav.pricing": "Pricing", "nav.education": "Education",
+            }
+        };
+        Object.keys(extras).forEach(lang => { Object.assign(translations[lang], extras[lang]); });
+        if (typeof applyLocale === 'function') applyLocale(typeof getLocale === 'function' ? getLocale() : 'ar');
+    }
+
+    // Smooth scroll + active sidebar link highlight
+    document.querySelectorAll('.sidebar-link[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const target = document.querySelector(link.getAttribute('href'));
+            if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+        });
+    });
+
+    // Intersection observer for step highlight in sidebar
+    const steps = document.querySelectorAll('.step-card');
+    const sideLinks = document.querySelectorAll('.sidebar-link[href^="#"]');
+    const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                sideLinks.forEach(l => l.classList.remove('active'));
+                const match = document.querySelector(`.sidebar-link[href="#${entry.target.id}"]`);
+                if (match) match.classList.add('active');
+            }
+        });
+    }, { threshold: 0.4 });
+    steps.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>

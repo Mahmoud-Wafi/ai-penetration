@@ -19,7 +19,7 @@
             <div class="row g-0">
 
                 <!-- Left panel: info -->
-                <div class="col-lg-6 order-2 order-lg-1">
+                <div class="col-lg-5 order-2 order-lg-1">
                     <section class="auth-panel auth-panel-primary">
                         <div class="auth-brand">
                             <div class="auth-logo"><i class="fas fa-shield-halved"></i></div>
@@ -31,11 +31,11 @@
 
                         <div class="auth-badge">
                             <i class="fas fa-lock"></i>
-                            <span data-i18n="login.badge">طبقة وصول آمنة</span>
+                            <span data-i18n="login.badge">دخول آمن ومحمي</span>
                         </div>
 
-                        <h1 class="auth-title" data-i18n="login.hero.title">العودة إلى مساحة العمل.</h1>
-                        <p class="auth-description" data-i18n="login.hero.desc">افتح لوحة التحكم المحمية، تتبع سجل الفحوصات، واستعرض نتائج الذكاء الاصطناعي من مساحة عمل واحدة.</p>
+                        <h1 class="auth-title" data-i18n="login.hero.title">مرحباً بعودتك إلى مساحة العمل.</h1>
+                        <p class="auth-description" data-i18n="login.hero.desc">ادخل بريدك الإلكتروني وكلمة مرورك لفتح لوحة التحكم وتتبع فحوصاتك ونتائج الذكاء الاصطناعي.</p>
 
                         <div class="auth-pill-row">
                             <div class="auth-pill"><i class="fas fa-chart-line"></i><span data-i18n="login.pill.monitor">مراقبة الفحص المباشر</span></div>
@@ -50,22 +50,39 @@
                                 <div class="auth-preview-note" data-i18n="login.card.session.note">تظل بيانات لوحة التحكم مخفية حتى اكتمال تسجيل الدخول.</div>
                             </article>
                             <article class="auth-preview-card">
-                                <div class="auth-preview-label" data-i18n="login.card.access.label">نوع الوصول</div>
-                                <div class="auth-preview-value" data-i18n="login.card.access.value">دخول واحد</div>
-                                <div class="auth-preview-note" data-i18n="login.card.access.note">يستخدم تسجيل الدخول البريد الإلكتروني وكلمة المرور فقط.</div>
+                                <div class="auth-preview-label" data-i18n="login.card.access.label">طريقة الدخول</div>
+                                <div class="auth-preview-value" data-i18n="login.card.access.value">Bريد + كلمة مرور</div>
+                                <div class="auth-preview-note" data-i18n="login.card.access.note">أدخل بريدك الإلكتروني وكلمة المرور للمتابعة.</div>
                             </article>
                         </div>
 
-                        <ul class="auth-list">
-                            <li data-i18n="login.list.1">يتم تحميل النتائج المحمية فقط بعد التحقق من الجلسة.</li>
-                            <li data-i18n="login.list.2">تحمي نفس الجلسة تنفيذ الفحص واسترداد التقارير.</li>
-                            <li data-i18n="login.list.3">الاشتراك يتم بشكل منفصل، لذا يمكن للمستخدمين الدخول بتدفق عادي.</li>
-                        </ul>
+                        <div class="auth-access-card">
+                            <div class="auth-access-eyebrow" data-i18n="login.contact.eyebrow">ليس لديك حساب؟</div>
+                            <div class="auth-access-title" data-i18n="login.contact.title">Sجّل مجاناً</div>
+                            <div class="auth-access-copy" data-i18n="login.contact.copy">استمتع بـ 7 أيام تجريبية مجانية كاملة بمجرد التسجيل. لا بطاقة ائتمان مطلوبة.</div>
+                            <div class="auth-contact-stack">
+                                <div class="auth-contact-card">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <div>
+                                        <div class="auth-contact-label" data-i18n="login.contact.label.whatsapp">دعم واتساب</div>
+                                        <div class="auth-contact-value"><a href="https://wa.me/201012568949" target="_blank" rel="noopener">{{ contact_whatsapp }}</a></div>
+                                    </div>
+                                </div>
+                                <div class="auth-contact-card">
+                                    <i class="fas fa-phone-volume"></i>
+                                    <div>
+                                        <div class="auth-contact-label" data-i18n="login.contact.label.phone">الهاتف</div>
+                                        <div class="auth-contact-value"><a href="tel:+201558715284">{{ contact_phone }}</a></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </section>
                 </div>
 
                 <!-- Right panel: form -->
-                <div class="col-lg-6 order-1 order-lg-2">
+                <div class="col-lg-7 order-1 order-lg-2">
                     <section class="auth-panel auth-form-panel">
                         <div class="auth-topline">
                             <div>
@@ -109,10 +126,10 @@
                                         <i class="fa-regular fa-eye"></i>
                                     </button>
                                 </div>
-                                <div class="auth-field-feedback is-visible" id="loginPasswordFeedback"
+                        <div class="auth-field-feedback is-visible" id="loginPasswordFeedback"
                                     data-i18n="login.password.hint"
                                     data-i18n-default-message="login.password.hint"
-                                    aria-live="polite">يستخدم تسجيل الدخول البريد الإلكتروني وكلمة المرور فقط. رموز الوصول تُفحص فقط أثناء التسجيل.</div>
+                                    aria-live="polite">ادخل كلمة مرورك للمتابعة إلى لوحة التحكم.</div>
                             </div>
 
                             <button class="btn auth-submit" id="authSubmitButton" type="submit">
@@ -127,8 +144,8 @@
                                 <span data-i18n="login.trust.session">وصول محمي بالجلسة</span>
                             </div>
                             <div class="auth-trust-item">
-                                <i class="fas fa-route"></i>
-                                <span data-i18n="login.trust.redirect">إعادة توجيه لصفحتك الأصلية</span>
+                                <i class="fas fa-gift"></i>
+                                <span data-i18n="login.trust.trial">7 أيام تجريبية مجانية</span>
                             </div>
                         </div>
 
@@ -143,8 +160,9 @@
         </div>
 
         <footer class="auth-page-footer" aria-label="Auth support">
-            <div class="auth-page-footer-copy" data-i18n="login.footer.copy">تدفق وصول آمن للمشغلين المعتمدين.</div>
+            <div class="auth-page-footer-copy" data-i18n="login.footer.copy">دخول آمن ومحمي. 7 أيام تجريبية مجانية عند التسجيل.</div>
             <div class="auth-page-footer-links">
+                <a href="/pricing/" data-i18n="login.footer.pricing">خطط الأسعار</a>
                 <a href="https://wa.me/201012568949" target="_blank" rel="noopener" data-i18n="login.footer.whatsapp">دعم واتساب</a>
                 <a href="tel:+201558715284" data-i18n="login.footer.call">الاتصال بالدعم</a>
             </div>

@@ -1,10 +1,8 @@
 from __future__ import annotations
-
 from concurrent.futures import ThreadPoolExecutor
 import mimetypes
 from threading import Lock
 from typing import Any
-
 from django.conf import settings
 from django.contrib.auth import authenticate, get_user_model, login, logout
 from django.contrib.auth.decorators import login_required
@@ -16,6 +14,7 @@ from django.utils import timezone
 import logging
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.csrf import ensure_csrf_cookie
+from django.views.decorators.http import require_GET
 from rest_framework import status
 from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.throttling import AnonRateThrottle
@@ -24,6 +23,7 @@ from rest_framework.response import Response
 
 from .models import ScanTask
 from .openai_report import generate_report
+from .report_pdf import render_scan_report_pdf
 from .services import (
     build_scan_summary,
     get_tool_availability,
@@ -86,9 +86,21 @@ def _auth_user_payload(user) -> dict[str, Any]:
     full_name = " ".join(
         part for part in [user.first_name, user.last_name] if part
     ).strip()
+
+    trial_days = 7
+    trial_expired = False
+    days_remaining = trial_days
+    if hasattr(user, "date_joined") and user.date_joined:
+        delta = timezone.now() - user.date_joined
+        days_used = delta.days
+        trial_expired = days_used >= trial_days
+        days_remaining = max(0, trial_days - days_used)
+
     return {
         "email": user.email or user.username,
         "full_name": full_name or user.username,
+        "trial_expired": trial_expired,
+        "trial_days_remaining": days_remaining,
     }
 
 
@@ -152,6 +164,43 @@ def login_view(request):
     return render(request, "scanner/login.html", context)
 
 
+def _send_welcome_email(user, request):
+    try:
+        from django.core.mail import send_mail
+        from django.template.loader import render_to_string
+        from django.utils.html import strip_tags
+        import threading
+        
+        login_url = request.build_absolute_uri("/login/")
+        
+        def send_email_task():
+            try:
+                print(f"DEBUG: Attempting to send email to {user.email}...")
+                html_message = render_to_string(
+                    "scanner/emails/welcome.html",
+                    {"user": user, "login_url": login_url}
+                )
+                plain_message = strip_tags(html_message)
+                
+                send_mail(
+                    subject="Welcome to AI Penetration - Your 7-Day Free Trial",
+                    message=plain_message,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[user.email],
+                    html_message=html_message,
+                    fail_silently=False,
+                )
+                print(f"DEBUG: Successfully sent email to {user.email}")
+            except Exception as inner_e:
+                print(f"DEBUG: [Email Thread Failed] {inner_e}")
+                logging.getLogger(__name__).error(f"Email failed to send inside thread: {inner_e}")
+        
+        threading.Thread(target=send_email_task).start()
+    except Exception as e:
+        print(f"DEBUG: Error starting welcome email thread: {e}")
+        logging.getLogger(__name__).error(f"Error starting welcome email thread: {e}")
+
+
 def signup_view(request):
     if request.user.is_authenticated:
         return redirect(_safe_next_url(request))
@@ -165,7 +214,6 @@ def signup_view(request):
         "form_values": {
             "full_name": "",
             "email": "",
-            "access_code": "",
         },
     }
 
@@ -174,19 +222,15 @@ def signup_view(request):
         email = str(request.POST.get("email", "")).strip().lower()
         password = request.POST.get("password", "")
         confirm_password = request.POST.get("confirm_password", "")
-        access_code = request.POST.get("access_code", "")
         context["form_values"].update(
             {
                 "full_name": full_name,
                 "email": email,
-                "access_code": access_code,
             }
         )
 
         if not full_name or not email or not password:
             context["error"] = "All fields are required."
-        elif access_code != settings.SIGNUP_ACCESS_CODE:
-            context["error"] = "Invalid access code. If you need one, contact us."
         elif password != confirm_password:
             context["error"] = "Passwords do not match."
         elif User.objects.filter(username__iexact=email).exists():
@@ -199,6 +243,7 @@ def signup_view(request):
                 first_name=full_name,
             )
             login(request, user, backend=MODEL_AUTH_BACKEND)
+            _send_welcome_email(user, request)
             return redirect(_safe_next_url(request))
 
     return render(request, "scanner/signup.html", context)
@@ -207,6 +252,24 @@ def signup_view(request):
 def logout_view(request):
     logout(request)
     return redirect("/login/")
+
+
+def _serve_static_html(filename: str) -> HttpResponse:
+    """Serve an HTML file from the project root (next to backend/)."""
+    file_path = settings.BASE_DIR.parent / filename
+    if not file_path.is_file():
+        raise Http404(f"{filename} not found")
+    response = HttpResponse(file_path.read_text(encoding="utf-8"), content_type="text/html")
+    response["Cache-Control"] = "no-store"
+    return response
+
+
+def pricing_view(request):
+    return _serve_static_html("pricing.html")
+
+
+def education_view(request):
+    return _serve_static_html("education.html")
 
 
 def css_asset(request, path: str):
@@ -386,15 +449,9 @@ def auth_signup(request):
     email = str(payload.get("email", "")).strip().lower()
     password = payload.get("password", "")
     confirm_password = payload.get("confirm_password", "")
-    access_code = payload.get("access_code", "")
 
     if not full_name or not email or not password or not confirm_password:
         return _auth_error_response("All fields are required.", status.HTTP_400_BAD_REQUEST)
-    if access_code != settings.SIGNUP_ACCESS_CODE:
-        return _auth_error_response(
-            "Invalid access code. If you need one, contact us.",
-            status.HTTP_400_BAD_REQUEST,
-        )
     if password != confirm_password:
         return _auth_error_response("Passwords do not match.", status.HTTP_400_BAD_REQUEST)
     if User.objects.filter(username__iexact=email).exists():
@@ -411,6 +468,7 @@ def auth_signup(request):
     )
     login(request, user, backend=MODEL_AUTH_BACKEND)
     get_token(request)
+    _send_welcome_email(user, request)
     return Response(
         {
             "success": True,
@@ -566,6 +624,32 @@ def scan_detail(request, task_id: str):
     scan_task.delete()
     logger.info("Deleted task %s by user %s", task_id, request.user)
     return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@login_required
+@require_GET
+def scan_report_pdf(request, task_id: str):
+    scan_task = ScanTask.objects.filter(task_id=task_id, user=request.user).first()
+    if not scan_task:
+        return JsonResponse({"error": "Scan not found"}, status=404)
+
+    try:
+        pdf_bytes = render_scan_report_pdf(scan_task)
+    except RuntimeError as exc:
+        logger.exception("PDF export is unavailable for task %s", task_id)
+        return JsonResponse({"error": str(exc)}, status=503)
+    except Exception:
+        logger.exception("PDF export failed for task %s", task_id)
+        return JsonResponse(
+            {"error": "Failed to generate the PDF report."},
+            status=500,
+        )
+
+    filename = f"ai-pen-report-{scan_task.task_id}.pdf"
+    response = HttpResponse(pdf_bytes, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    response["Cache-Control"] = "no-store"
+    return response
 
 
 @api_view(["GET"])

@@ -1,0 +1,68 @@
+========================================================
+  LOCALIZATION FIXES — dashboard.html + js/js.js
+  Date: 2026-05-19
+========================================================
+
+All changes are TEXT-ONLY localization fixes.
+No structure, layout, or logic was changed.
+
+--------------------------------------------------------
+FILE: dashboard.html
+--------------------------------------------------------
+
+FIX 1 — Navbar "Contact" link (line 89)
+  ISSUE : "تواصل" is not in AR_TO_EN_MAP → stays Arabic in EN mode
+  OLD   : <i class="fas fa-address-card"></i><span>تواصل</span>
+  NEW   : <i class="fas fa-address-card"></i><span>تواصل معنا</span>
+  REASON: "تواصل معنا" already exists in AR_TO_EN_MAP → "Contact Us"
+
+FIX 2 — Hero section CTA button (line 135)
+  ISSUE : "ابدأ الفحص الآن" is not in AR_TO_EN_MAP → stays Arabic in EN mode
+  OLD   : ابدأ الفحص الآن
+  NEW   : بدء الفحص
+  REASON: "بدء الفحص" already exists in AR_TO_EN_MAP → "Start Scan"
+
+FIX 3 — WhatWeb tool card (scan section) warning text (line 367)
+  ISSUE : "استخدمه على الأهداف المصرح بها فقط" is not in AR_TO_EN_MAP → stays Arabic in EN mode
+  OLD   : <i class="fas fa-exclamation-triangle text-warning"></i> استخدمه على الأهداف المصرح بها فقط
+  NEW   : <i class="fas fa-exclamation-triangle text-warning"></i> للمواقع التجريبية فقط
+  REASON: "للمواقع التجريبية فقط" already exists in AR_TO_EN_MAP → "For test sites only"
+
+FIX 4 — WhatWeb card (tools section): specs were hardcoded in English (lines 1050, 1054, 1058)
+  ISSUE : English strings in HTML mean they show as English in AR mode AND won't translate in EN mode
+  OLD   : <span>Technology fingerprinting</span>
+  NEW   : <span>بصمة تقنية</span>
+  ---
+  OLD   : <span>Server stack discovery</span>
+  NEW   : <span>اكتشاف مكدس الخادم</span>
+  ---
+  OLD   : <span>Exposure review</span>
+  NEW   : <span>مراجعة التعرضات</span>
+
+FIX 5 — WhatWeb card (tools section) warning text (line 1065)
+  ISSUE : "فعّل فقط على أهداف مفوضة" is not in AR_TO_EN_MAP → stays Arabic in EN mode
+  OLD   : <i class="fas fa-exclamation-triangle"></i> فعّل فقط على أهداف مفوضة
+  NEW   : <i class="fas fa-exclamation-triangle"></i> للاستخدام الأخلاقي فقط
+  REASON: "للاستخدام الأخلاقي فقط" already exists in AR_TO_EN_MAP → "For ethical use only"
+
+--------------------------------------------------------
+FILE: js/js.js  — AR_TO_EN_MAP additions (after line 170)
+--------------------------------------------------------
+
+4 new entries added so the new/changed Arabic strings translate correctly in EN mode:
+
+  'بصمة تقنية'                  → 'Technology fingerprinting'
+  'اكتشاف مكدس الخادم'           → 'Server stack discovery'
+  'مراجعة التعرضات'              → 'Exposure review'
+  'تحليل بصمة تقنيات الويب والخوادم والإضافات الظاهرة'
+                                  → 'Analyze web technology fingerprint, servers, and visible plugins'
+
+========================================================
+  SUMMARY
+========================================================
+
+  dashboard.html : 7 text edits across 5 locations
+  js/js.js       : 4 new translation entries added to AR_TO_EN_MAP
+  Total files    : 2
+
+========================================================

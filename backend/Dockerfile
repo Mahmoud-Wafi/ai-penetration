@@ -7,7 +7,17 @@ ENV PYTHONUNBUFFERED 1
 
 # Install system dependencies (Scanners)
 RUN apt-get update && apt-get install -y \
+    fontconfig \
+    fonts-dejavu-core \
+    fonts-noto-core \
+    libcairo2 \
+    libgdk-pixbuf-2.0-0 \
+    libharfbuzz-subset0 \
+    libharfbuzz0b \
+    libpango-1.0-0 \
+    libpangoft2-1.0-0 \
     nmap \
+    shared-mime-info \
     sqlmap \
     whatweb \
     && apt-get clean \

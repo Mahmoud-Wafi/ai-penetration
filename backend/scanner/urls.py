@@ -11,6 +11,7 @@ urlpatterns = [
     path("auth/logout", views.auth_logout, name="auth-logout"),
     path("status", views.system_status, name="system-status"),
     path("scan", views.start_scan, name="start-scan"),
+    path("scan/<str:task_id>/report.pdf", views.scan_report_pdf, name="scan-report-pdf"),
     path("scan/<str:task_id>", views.scan_detail, name="scan-detail"),
     path("history", views.scan_history, name="scan-history"),
 ]

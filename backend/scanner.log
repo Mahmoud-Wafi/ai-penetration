@@ -1,8 +1,0 @@
-INFO 2026-04-22 14:00:56,673 views 2 128597814808576 Created scan task d4c974894a234222b56287cf3fad9f75 for user tester@example.com
-INFO 2026-04-22 14:00:56,736 services 2 128597814808576 Running real nmap scan: testphp.vulnweb.com -F -T4 --open
-INFO 2026-04-22 14:00:56,812 services 2 128597814808576 nmap finished: 0 open ports found
-INFO 2026-04-22 14:00:56,982 services 2 128597814808576 ZAP daemon not reachable at http://127.0.0.1:8080 — using simulation
-INFO 2026-04-22 14:00:56,985 services 2 128597814808576 Running real sqlmap: sqlmap -u http://testphp.vulnweb.com --batch --forms --level=1 --risk=1 --output-dir=/tmp/sqlmap_output --flush-session
-INFO 2026-04-22 14:00:57,988 services 2 128597814808576 sqlmap finished: vulnerable=False
-INFO 2026-04-22 14:00:57,992 services 2 128597814808576 Running real WhatWeb: /usr/bin/whatweb http://testphp.vulnweb.com --color=never --no-errors -a 1
-INFO 2026-04-22 14:01:00,053 services 2 128597814808576 WhatWeb finished: 0 fingerprint(s) detected

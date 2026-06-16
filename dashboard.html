@@ -38,15 +38,13 @@
 
             <!-- Mobile: lang pill + hamburger -->
             <div class="d-flex align-items-center gap-2 d-lg-none">
-                <button class="lang-pill-toggle" id="languageToggleMobile"
-                    type="button" onclick="toggleLanguage()"
+                <button class="lang-pill-toggle" id="languageToggleMobile" type="button" onclick="toggleLanguage()"
                     aria-label="تبديل اللغة" data-active="ar">
                     <span class="lang-pill-option" data-lang="ar">AR</span>
                     <span class="lang-pill-option" data-lang="en">EN</span>
                 </button>
-                <button class="cyber-toggler navbar-toggler" type="button"
-                    data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                    aria-controls="navbarNav" aria-expanded="false"
+                <button class="cyber-toggler navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
                     aria-label="Toggle navigation">
                     <span class="cyber-toggler-bar"></span>
                     <span class="cyber-toggler-bar"></span>
@@ -86,7 +84,7 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="#contact">
-                            <i class="fas fa-address-card"></i><span>تواصل</span>
+                            <i class="fas fa-address-card"></i><span>تواصل معنا</span>
                         </a>
                     </li>
                 </ul>
@@ -100,10 +98,13 @@
                         <span>متصل</span>
                     </span>
 
+                    <!-- Free trial badge -->
+                    <span class="nav-status-badge trial-badge" id="trialDaysBadge" style="display: none; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3); color: #10b981; font-weight: 700; gap: 0.4rem; border-radius: 40px;">
+                    </span>
+
                     <!-- Language pill toggle (desktop) -->
-                    <button class="lang-pill-toggle d-none d-lg-flex" id="languageToggle"
-                        type="button" onclick="toggleLanguage()"
-                        aria-label="تبديل اللغة" data-active="ar">
+                    <button class="lang-pill-toggle d-none d-lg-flex" id="languageToggle" type="button"
+                        onclick="toggleLanguage()" aria-label="تبديل اللغة" data-active="ar">
                         <span class="lang-pill-option" data-lang="ar">AR</span>
                         <span class="lang-pill-option" data-lang="en">EN</span>
                     </button>
@@ -111,7 +112,7 @@
                     <!-- Logout -->
                     <a class="nav-logout-btn" href="/login/" onclick="logoutUser(event)">
                         <i class="fas fa-right-from-bracket"></i>
-                        <span>خروج</span>
+                        <span>تسجيل الخروج</span>
                     </a>
 
                 </div>
@@ -128,11 +129,12 @@
                     <span class="gradient-text">AI Penetration</span> نظام الفحص الأمني المتكامل
                 </h1>
                 <p class="hero-description">
-                    نظام ذكي يجمع بين أدوات الاختراق التقليدية والذكاء الاصطناعي لتقديم تحليل شامل وتوصيات ذكية لأمن الشبكات والتطبيقات.
+                    نظام ذكي يجمع بين أدوات الاختراق التقليدية والذكاء الاصطناعي لتقديم تحليل شامل وتوصيات ذكية لأمن
+                    الشبكات والتطبيقات.
                 </p>
                 <a href="#scan" class="hero-cta-btn">
                     <i class="fas fa-play-circle"></i>
-                    ابدأ الفحص الآن
+                    بدء الفحص
                 </a>
                 <div class="hero-stats">
                     <div class="stat-item">
@@ -198,27 +200,32 @@
                                         <span class="input-group-text bg-dark">
                                             <i class="fas fa-link"></i>
                                         </span>
-                                        <input type="text" id="targetInput" class="form-control cyber-input" placeholder="مثال: testphp.vulnweb.com أو testhtml5.vulnweb.com أو 192.168.1.1" value="testphp.vulnweb.com">
+                                        <input type="text" id="targetInput" class="form-control cyber-input"
+                                            placeholder="مثال: testphp.vulnweb.com أو testhtml5.vulnweb.com أو 192.168.1.1"
+                                            value="testphp.vulnweb.com">
                                         <button class="btn btn-outline-primary" onclick="suggestTargets()">
                                             <i class="fas fa-lightbulb"></i>
                                             اقتراحات
                                         </button>
-                                        <button class="btn btn-outline-success" type="button" onclick="openTargetWebsite()">
+                                        <button class="btn btn-outline-success" type="button"
+                                            onclick="openTargetWebsite()">
                                             <i class="fas fa-up-right-from-square"></i>
                                             فتح الموقع
                                         </button>
                                     </div>
                                     <div class="form-text">
-                                        <i class="fas fa-info-circle me-1 text-info"></i> للمواقع التجريبية الرسمية فقط. أمثلة: testphp.vulnweb.com, testhtml5.vulnweb.com, demo.testfire.net
+                                        <i class="fas fa-info-circle me-1 text-info"></i> للمواقع التجريبية الرسمية فقط.
+                                        أمثلة: testphp.vulnweb.com, testhtml5.vulnweb.com, www.cic-cairo.edu.eg
                                     </div>
                                     <div class="target-rules mt-2">
                                         <div class="small text-warning mb-1">
                                             <i class="fas fa-shield-alt me-1"></i> قواعد فتح الموقع:
                                         </div>
                                         <ul class="small mb-0">
-                                            <li>نطاقات VulnWeb الرسمية: testphp.vulnweb.com, testhtml5.vulnweb.com, testasp.vulnweb.com, testaspnet.vulnweb.com, rest.vulnweb.com</li>
-                                            <li>نطاق Altoro Mutual الرسمي: demo.testfire.net</li>
-                                            <li>مسموح localhost و 127.0.0.1</li>
+                                            <li>نطاقات VulnWeb الرسمية: testphp.vulnweb.com, testhtml5.vulnweb.com,
+                                                testasp.vulnweb.com, testaspnet.vulnweb.com, rest.vulnweb.com</li>
+                                            <li>نطاق CIC Cairo الرسمي: www.cic-cairo.edu.eg</li>
+                                            <li>نطاق اليوم السابع: www.youm7.com</li>
                                             <li>عناوين الشبكات الخاصة فقط: 10.x.x.x و 192.168.x.x و 172.16-31.x.x</li>
                                         </ul>
                                     </div>
@@ -231,29 +238,33 @@
                                         أهداف سريعة للتجربة:
                                     </label>
                                     <div class="d-flex flex-wrap gap-2">
-                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('testphp.vulnweb.com')">
+                                        <button class="btn btn-sm btn-outline-info"
+                                            onclick="setTarget('testphp.vulnweb.com')">
                                             testphp.vulnweb.com
                                         </button>
-                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('testhtml5.vulnweb.com')">
+                                        <button class="btn btn-sm btn-outline-info"
+                                            onclick="setTarget('testhtml5.vulnweb.com')">
                                             testhtml5.vulnweb.com
                                         </button>
-                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('testasp.vulnweb.com')">
+                                        <button class="btn btn-sm btn-outline-info"
+                                            onclick="setTarget('testasp.vulnweb.com')">
                                             testasp.vulnweb.com
                                         </button>
-                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('testaspnet.vulnweb.com')">
+                                        <button class="btn btn-sm btn-outline-info"
+                                            onclick="setTarget('testaspnet.vulnweb.com')">
                                             testaspnet.vulnweb.com
                                         </button>
-                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('rest.vulnweb.com')">
+                                        <button class="btn btn-sm btn-outline-info"
+                                            onclick="setTarget('rest.vulnweb.com')">
                                             rest.vulnweb.com
                                         </button>
-                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('demo.testfire.net')">
-                                            demo.testfire.net
+                                        <button class="btn btn-sm btn-outline-warning"
+                                            onclick="setTarget('www.cic-cairo.edu.eg')">
+                                            www.cic-cairo.edu.eg
                                         </button>
-                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('localhost')">
-                                            localhost
-                                        </button>
-                                        <button class="btn btn-sm btn-outline-info" onclick="setTarget('127.0.0.1')">
-                                            127.0.0.1
+                                        <button class="btn btn-sm btn-outline-warning"
+                                            onclick="setTarget('www.youm7.com')">
+                                            www.youm7.com
                                         </button>
                                     </div>
                                 </div>
@@ -263,8 +274,10 @@
                         <!-- بطاقة اختيار الأدوات -->
                         <div class="cyber-card tools-card mt-4">
                             <div class="tool-select-toolbar">
-                                <button type="button" id="selectAllTools" onclick="selectAllTools(true)">اختر الكل</button>
-                                <button type="button" id="deselectAllTools" onclick="selectAllTools(false)">إلغاء الكل</button>
+                                <button type="button" id="selectAllTools" onclick="selectAllTools(true)">اختر
+                                    الكل</button>
+                                <button type="button" id="deselectAllTools" onclick="selectAllTools(false)">إلغاء
+                                    الكل</button>
                             </div>
                             <div class="card-header">
                                 <h4>
@@ -278,7 +291,8 @@
                                         <div class="tool-selector" data-tool="nmap">
                                             <div class="tool-header">
                                                 <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox" id="toolNmap" checked>
+                                                    <input class="form-check-input" type="checkbox" id="toolNmap"
+                                                        checked>
                                                     <label class="form-check-label" for="toolNmap">
                                                         <i class="fas fa-network-wired tool-icon nmap"></i>
                                                         <strong>Nmap</strong>
@@ -291,9 +305,9 @@
                                             </div>
                                             <div class="tool-options">
                                                 <select class="form-select form-select-sm mt-2" id="nmapType">
-                                                    <option value="quick">فحص سريع</option>
-                                                    <option value="standard">فحص قياسي</option>
-                                                    <option value="full">فحص كامل</option>
+                                                    <option value="quick">سريع (مستوى أساسي)</option>
+                                                    <option value="standard">عادي (مستوى متوازن)</option>
+                                                    <option value="full">شامل (مستوى مفصل)</option>
                                                 </select>
                                             </div>
                                         </div>
@@ -304,7 +318,8 @@
                                         <div class="tool-selector" data-tool="owaspzap">
                                             <div class="tool-header">
                                                 <div class="form-check form-switch">
-                                                    <input class="form-check-input" type="checkbox" id="toolOWASPZap" checked>
+                                                    <input class="form-check-input" type="checkbox" id="toolOWASPZap"
+                                                        checked>
                                                     <label class="form-check-label" for="toolOWASPZap">
                                                         <i class="fas fa-search tool-icon owaspzap"></i>
                                                         <strong>OWASPZap</strong>
@@ -342,7 +357,8 @@
                                                 كشف ثغرات حقن SQL
                                             </div>
                                             <div class="warning-text">
-                                                <i class="fas fa-exclamation-triangle text-warning"></i> للمواقع التجريبية فقط
+                                                <i class="fas fa-exclamation-triangle text-warning"></i> للمواقع
+                                                التجريبية فقط
                                             </div>
                                         </div>
                                     </div>
@@ -364,7 +380,8 @@
                                                 تحليل بصمة تقنيات الويب والخوادم والإضافات الظاهرة
                                             </div>
                                             <div class="warning-text">
-                                                <i class="fas fa-exclamation-triangle text-warning"></i> استخدمه على الأهداف المصرح بها فقط
+                                                <i class="fas fa-exclamation-triangle text-warning"></i> للمواقع
+                                                التجريبية فقط
                                             </div>
                                         </div>
                                     </div>
@@ -600,16 +617,9 @@
                                     </div>
                                 </div>
                                 <div>
-                                    <select class="form-select form-select-sm report-format-select d-inline-block me-2"
-                                        id="reportFormat">
-                                        <option value="txt">Text Report</option>
-                                        <option value="summary">Executive Summary</option>
-                                        <option value="technical">Technical Report</option>
-                                        <option value="json">JSON Export</option>
-                                    </select>
-                                    <button class="btn btn-outline-light btn-sm me-2" onclick="downloadReport()">
-                                        <i class="fas fa-download me-1"></i>
-                                        تصدير التقرير
+                                    <button class="btn btn-outline-danger btn-sm me-2" onclick="downloadReport()">
+                                        <i class="fas fa-file-pdf me-1"></i>
+                                        تصدير التقرير (PDF)
                                     </button>
                                     <button class="btn btn-outline-warning btn-sm" onclick="clearResults()">
                                         <i class="fas fa-times me-1"></i>
@@ -838,7 +848,7 @@
                                         </div>
 
                                         <div class="raw-output mt-3">
-                                            <pre id="rawOutput">اختر أداة لعرض نتائجها...</pre>
+                                            <pre id="rawOutput">اختر أداة لعرض نتائجها</pre>
                                         </div>
                                     </div>
                                 </div>
@@ -1047,22 +1057,22 @@
                                 <div class="tool-specs">
                                     <div class="spec">
                                         <i class="fas fa-fingerprint"></i>
-                                        <span>Technology fingerprinting</span>
+                                        <span>بصمة تقنية</span>
                                     </div>
                                     <div class="spec">
                                         <i class="fas fa-server"></i>
-                                        <span>Server stack discovery</span>
+                                        <span>اكتشاف مكدس الخادم</span>
                                     </div>
                                     <div class="spec">
                                         <i class="fas fa-shield-alt"></i>
-                                        <span>Exposure review</span>
+                                        <span>مراجعة التعرضات</span>
                                     </div>
                                 </div>
                                 <div class="tool-version">
                                     الإصدار: <span id="whatwebVersion">0.5.5</span>
                                 </div>
                                 <div class="tool-warning">
-                                    <i class="fas fa-exclamation-triangle"></i> فعّل فقط على أهداف مفوضة
+                                    <i class="fas fa-exclamation-triangle"></i> للاستخدام الأخلاقي فقط
                                 </div>
                             </div>
                         </div>
@@ -1272,7 +1282,7 @@
             <div class="footer-copyright">
                 &copy; <span id="footerYear"></span> AI Penetration — نظام الفحص الأمني الذكي. جميع الحقوق محفوظة.
             </div>
-        </div>
+    </div>
     </footer>
 
     <!-- Back to top button -->

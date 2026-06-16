@@ -27,8 +27,8 @@ ALLOWED_TEST_HOSTS = (
     "testasp.vulnweb.com",
     "testaspnet.vulnweb.com",
     "rest.vulnweb.com",
-    "demo.testfire.net",
-    "localhost",
+    "www.cic-cairo.edu.eg",
+    "www.youm7.com",
 )
 
 
@@ -95,13 +95,18 @@ def is_valid_target(target: str) -> bool:
     return _is_allowed_ip_target(hostname)
 
 
+_HTTPS_ONLY_HOSTS = {"www.cic-cairo.edu.eg", "www.youm7.com"}
+
+
 def _ensure_url(target: str) -> str:
     """Make sure target has a scheme so tools that expect a URL work properly."""
     t = target.strip()
     if not t:
         return t
     if "://" not in t:
-        return f"http://{t}"
+        hostname = _extract_target_hostname(t)
+        scheme = "https" if hostname in _HTTPS_ONLY_HOSTS else "http"
+        return f"{scheme}://{t}"
     return t
 
 
@@ -153,44 +158,42 @@ def _run_nmap(target: str, scan_type: str) -> dict[str, Any]:
         return _sim_nmap(target, scan_type)
 
     try:
-        import nmap  # python-nmap
-
-        scanner = nmap.PortScanner()
         args_map = {
             "fast": "-F -T4 --open",
             "normal": "-sV -T3 --open",
             "slow": "-sV -sC -T2 -p 1-65535 --open",
         }
+        timeout_map = {"fast": 90, "normal": 240, "slow": 600}
         arguments = args_map.get(scan_type, args_map["normal"])
         hostname = _extract_target_hostname(target)
 
-        logger.info("Running real nmap scan: %s %s", hostname, arguments)
-        scanner.scan(hostname, arguments=arguments)
+        cmd = ["nmap"] + arguments.split() + [hostname]
+        logger.info("Running real nmap scan: %s", " ".join(cmd))
 
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            timeout=timeout_map.get(scan_type, 240),
+        )
+
+        raw = (result.stdout or "").strip()
+        if result.stderr:
+            raw = f"{raw}\n{result.stderr.strip()}".strip()
+
+        # Parse open ports from nmap text output
         open_ports: list[dict[str, str]] = []
-        raw_lines = [f"Nmap scan report for {hostname}"]
-        raw_lines.append("PORT     STATE SERVICE  VERSION")
+        port_pattern = re.compile(
+            r"^(\d+)/(\w+)\s+open\s+(\S+)(?:\s+(.*))?$", re.MULTILINE
+        )
+        for match in port_pattern.finditer(raw):
+            port, _proto, service, version = match.groups()
+            open_ports.append({
+                "port": port,
+                "service": service,
+                "version": (version or "").strip(),
+            })
 
-        for host in scanner.all_hosts():
-            for proto in scanner[host].all_protocols():
-                ports = scanner[host][proto].keys()
-                for port in sorted(ports):
-                    info = scanner[host][proto][port]
-                    if info.get("state") == "open":
-                        service = info.get("name", "unknown")
-                        version = info.get("version", "")
-                        product = info.get("product", "")
-                        detail = f"{product} {version}".strip()
-                        open_ports.append({
-                            "port": str(port),
-                            "service": service,
-                            "version": detail,
-                        })
-                        raw_lines.append(
-                            f"{port}/{proto}  open  {service}  {detail}"
-                        )
-
-        raw = "\n".join(raw_lines)
         logger.info("nmap finished: %d open ports found", len(open_ports))
         return {
             "status": "completed",
@@ -199,6 +202,9 @@ def _run_nmap(target: str, scan_type: str) -> dict[str, Any]:
             "mode": "real",
         }
 
+    except subprocess.TimeoutExpired:
+        logger.warning("nmap timed out, falling back to simulation")
+        return _sim_nmap(target, scan_type)
     except Exception as exc:
         logger.warning("nmap real execution failed, falling back: %s", exc)
         return _sim_nmap(target, scan_type)
@@ -211,47 +217,71 @@ def _run_owasp_zap(target: str, scan_type: str) -> dict[str, Any]:
         return _sim_owasp_zap(target, scan_type)
 
     try:
-        from zapv2 import ZAPv2
-
-        zap = ZAPv2(
-            apikey=ZAP_API_KEY,
-            proxies={"http": ZAP_API_URL, "https": ZAP_API_URL},
-        )
-
         target_url = _ensure_url(target)
+        params: dict[str, str] = {"apikey": ZAP_API_KEY} if ZAP_API_KEY else {}
+        timeout = {"fast": 60, "normal": 120, "slow": 300}[scan_type]
+        req_timeout = 10
+
+        # Access target URL via ZAP REST API
         logger.info("ZAP: accessing target URL %s", target_url)
-        zap.urlopen(target_url)
+        httpx.get(
+            f"{ZAP_API_URL}/JSON/core/action/accessUrl/",
+            params={**params, "url": target_url},
+            timeout=req_timeout,
+        )
         time.sleep(2)
 
-        logger.info("ZAP: starting spider on %s", target_url)
-
         # Spider
-        scan_id = zap.spider.scan(target_url)
-        timeout = {"fast": 60, "normal": 120, "slow": 300}[scan_type]
-        if not str(scan_id).isdigit():
-            logger.warning("ZAP spider failed to start. Message: %s", scan_id)
-        else:
+        logger.info("ZAP: starting spider on %s", target_url)
+        r = httpx.get(
+            f"{ZAP_API_URL}/JSON/spider/action/scan/",
+            params={**params, "url": target_url},
+            timeout=req_timeout,
+        )
+        scan_id = r.json().get("scan", "")
+        if str(scan_id).isdigit():
             deadline = time.time() + timeout
-            while int(zap.spider.status(scan_id)) < 100:
-                if time.time() > deadline:
+            while time.time() < deadline:
+                sr = httpx.get(
+                    f"{ZAP_API_URL}/JSON/spider/view/status/",
+                    params={**params, "scanId": scan_id},
+                    timeout=req_timeout,
+                )
+                if int(sr.json().get("status", 0)) >= 100:
                     break
                 time.sleep(2)
+        else:
+            logger.warning("ZAP spider failed to start. Response: %s", scan_id)
 
         # Active scan
         logger.info("ZAP: starting active scan on %s", target_url)
-        policy_map = {"fast": "Default Policy", "normal": "Default Policy", "slow": "Default Policy"}
-        ascan_id = zap.ascan.scan(target_url, scanpolicyname=policy_map[scan_type])
-        if not str(ascan_id).isdigit():
-            logger.warning("ZAP ascan failed to start. Message: %s", ascan_id)
-        else:
+        r = httpx.get(
+            f"{ZAP_API_URL}/JSON/ascan/action/scan/",
+            params={**params, "url": target_url},
+            timeout=req_timeout,
+        )
+        ascan_id = r.json().get("scan", "")
+        if str(ascan_id).isdigit():
             deadline = time.time() + timeout * 2
-            while int(zap.ascan.status(ascan_id)) < 100:
-                if time.time() > deadline:
+            while time.time() < deadline:
+                sr = httpx.get(
+                    f"{ZAP_API_URL}/JSON/ascan/view/status/",
+                    params={**params, "scanId": ascan_id},
+                    timeout=req_timeout,
+                )
+                if int(sr.json().get("status", 0)) >= 100:
                     break
                 time.sleep(3)
+        else:
+            logger.warning("ZAP ascan failed to start. Response: %s", ascan_id)
 
-        # Fetch alerts
-        alerts_raw = zap.core.alerts(baseurl=target_url, start=0, count=100)
+        # Fetch alerts via REST API
+        alerts_r = httpx.get(
+            f"{ZAP_API_URL}/JSON/core/view/alerts/",
+            params={**params, "baseurl": target_url, "start": "0", "count": "100"},
+            timeout=req_timeout,
+        )
+        alerts_raw = alerts_r.json().get("alerts", [])
         alerts = []
         findings = []
         for idx, a in enumerate(alerts_raw, start=1):

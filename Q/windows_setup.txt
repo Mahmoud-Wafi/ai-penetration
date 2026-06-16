@@ -151,7 +151,6 @@
  Run:
 
    python manage.py runserver 0.0.0.0:5000
-
  You should see:
    Django version 4.2.x
    Starting development server at http://0.0.0.0:5000/

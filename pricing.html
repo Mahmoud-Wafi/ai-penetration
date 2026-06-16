@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-locale="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="i18n-page-title" content="pricing.page.title">
+    <meta name="description" content="خطط أسعار AI Penetration - ابدأ مجاناً لمدة 7 أيام ثم اشترك بـ 20$ شهرياً">
+    <title>AI Penetration - خطط الأسعار</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* ── Page Base ── */
+        :root {
+            --sky: #0ea5e9;
+            --sky-glow: rgba(14,165,233,0.25);
+            --emerald: #10b981;
+            --gold: #f59e0b;
+            --card-bg: rgba(15, 23, 42, 0.75);
+            --card-border: rgba(14,165,233,0.18);
+            --radius: 24px;
+        }
+        body { font-family: 'Cairo', sans-serif; background: #050d1f; min-height: 100vh; }
+
+        /* ── Navbar ── */
+        .pn-navbar {
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(5,13,31,0.85); backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 0.85rem 0;
+        }
+        .pn-brand { font-size: 1.25rem; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 0.6rem; }
+        .pn-brand i { color: var(--sky); font-size: 1.4rem; }
+        .lang-pill {
+            background: rgba(14,165,233,0.12); border: 1px solid rgba(14,165,233,0.3);
+            color: var(--sky); border-radius: 40px; padding: 0.35rem 1rem;
+            font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+        }
+        .lang-pill:hover { background: rgba(14,165,233,0.25); }
+        .nav-links a {
+            color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem;
+            font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 8px; transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: #fff; background: rgba(255,255,255,0.06); }
+        .btn-nav-cta {
+            background: linear-gradient(135deg, var(--sky), #1e40af);
+            color: #fff !important; border-radius: 40px; padding: 0.4rem 1.1rem !important;
+            font-weight: 700 !important;
+        }
+
+        /* ── Hero ── */
+        .pricing-hero { padding: 5rem 0 3rem; text-align: center; position: relative; overflow: hidden; }
+        .pricing-hero::before {
+            content: ''; position: absolute; top: -40%; left: 50%; transform: translateX(-50%);
+            width: 700px; height: 700px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(14,165,233,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .hero-eyebrow {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            background: rgba(14,165,233,0.1); border: 1px solid rgba(14,165,233,0.3);
+            color: var(--sky); border-radius: 40px; padding: 0.35rem 1.1rem;
+            font-size: 0.85rem; font-weight: 700; margin-bottom: 1.5rem;
+        }
+        .pricing-hero h1 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 1rem; }
+        .pricing-hero h1 span { background: linear-gradient(135deg, var(--sky), var(--emerald)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .pricing-hero p { color: rgba(255,255,255,0.6); font-size: 1.1rem; max-width: 560px; margin: 0 auto 2rem; }
+
+        /* ── Trial Banner ── */
+        .trial-banner {
+            background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(14,165,233,0.1));
+            border: 1px solid rgba(16,185,129,0.3); border-radius: 16px;
+            padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem;
+            margin-bottom: 2.5rem; max-width: 720px; margin-inline: auto;
+        }
+        .trial-banner .tb-icon { width: 48px; height: 48px; background: linear-gradient(135deg,var(--emerald),var(--sky)); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.3rem; flex-shrink: 0; }
+        .trial-banner .tb-text strong { color: #fff; font-size: 0.95rem; display: block; }
+        .trial-banner .tb-text span { color: rgba(255,255,255,0.55); font-size: 0.84rem; }
+
+        /* ── Expired Alert ── */
+        .expired-banner {
+            background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35);
+            border-radius: 16px; padding: 1rem 1.5rem; color: #fca5a5;
+            display: flex; align-items: center; gap: 0.75rem; max-width: 720px;
+            margin: 0 auto 2rem; font-weight: 600; font-size: 0.95rem;
+        }
+
+        /* ── Cards ── */
+        .plans-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+        @media (max-width: 640px) { .plans-row { grid-template-columns: 1fr; } }
+
+        .plan-card {
+            background: var(--card-bg); backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border); border-radius: var(--radius);
+            padding: 2.2rem; display: flex; flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s, border-color 0.3s;
+            position: relative; overflow: hidden;
+        }
+        .plan-card::before {
+            content: ''; position: absolute; inset: 0; border-radius: var(--radius);
+            background: linear-gradient(135deg, rgba(14,165,233,0.04) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .plan-card:hover { transform: translateY(-8px); border-color: var(--sky); box-shadow: 0 24px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(14,165,233,0.3); }
+        .plan-card.featured { border-color: var(--sky); box-shadow: 0 0 0 1px rgba(14,165,233,0.25), 0 16px 40px -8px rgba(14,165,233,0.2); }
+        .plan-card.featured::before { background: linear-gradient(135deg, rgba(14,165,233,0.08) 0%, transparent 60%); }
+        .plan-badge {
+            position: absolute; top: 1.25rem; left: 1.25rem;
+            background: linear-gradient(135deg,var(--sky),#1e40af);
+            color: #fff; border-radius: 40px; padding: 0.2rem 0.8rem; font-size: 0.75rem; font-weight: 700;
+        }
+        [dir="rtl"] .plan-badge { left: auto; right: 1.25rem; }
+        .plan-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1.25rem; }
+        .plan-icon.free-icon { background: linear-gradient(135deg,rgba(16,185,129,0.2),rgba(14,165,233,0.15)); color: var(--emerald); }
+        .plan-icon.pro-icon { background: linear-gradient(135deg,rgba(245,158,11,0.2),rgba(14,165,233,0.15)); color: var(--gold); }
+        .plan-name { font-size: 1.35rem; font-weight: 800; color: #fff; margin-bottom: 0.25rem; }
+        .plan-desc { color: rgba(255,255,255,0.5); font-size: 0.88rem; margin-bottom: 1.5rem; }
+        .plan-price { margin-bottom: 1.5rem; }
+        .plan-price .amount { font-size: 2.8rem; font-weight: 800; color: var(--sky); line-height: 1; }
+        .plan-price .period { color: rgba(255,255,255,0.4); font-size: 0.88rem; margin-right: 0.25rem; }
+        .plan-price .trial-note { font-size: 0.8rem; color: var(--emerald); font-weight: 600; margin-top: 0.35rem; }
+        .feature-list { list-style: none; padding: 0; margin: 0 0 2rem; flex: 1; }
+        .feature-list li { display: flex; align-items: flex-start; gap: 0.6rem; color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 0.85rem; line-height: 1.4; }
+        .feature-list li i { color: var(--emerald); font-size: 0.95rem; margin-top: 2px; flex-shrink: 0; }
+        .feature-list li.disabled { color: rgba(255,255,255,0.35); }
+        .feature-list li.disabled i { color: rgba(255,255,255,0.2); }
+        .plan-cta { border-radius: 40px; font-weight: 700; padding: 0.85rem 1.5rem; font-size: 0.95rem; transition: 0.25s; border: none; width: 100%; cursor: pointer; }
+        .plan-cta.primary { background: linear-gradient(135deg,var(--sky),#1e40af); color: #fff; }
+        .plan-cta.primary:hover { opacity: 0.9; transform: scale(1.02); }
+        .plan-cta.outline { background: transparent; border: 1px solid var(--sky); color: var(--sky); }
+        .plan-cta.outline:hover { background: rgba(14,165,233,0.1); }
+
+        /* ── Compare Table ── */
+        .compare-section { max-width: 900px; margin: 4rem auto 0; }
+        .compare-section h2 { color: #fff; font-size: 1.6rem; font-weight: 800; margin-bottom: 1.5rem; text-align: center; }
+        .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        .compare-table thead th {
+            background: rgba(14,165,233,0.1); color: #fff; font-weight: 700; font-size: 0.9rem;
+            padding: 0.85rem 1.25rem; text-align: center;
+        }
+        .compare-table thead th:first-child { text-align: start; border-radius: 12px 0 0 0; }
+        [dir="rtl"] .compare-table thead th:first-child { border-radius: 0 12px 0 0; }
+        .compare-table thead th:last-child { border-radius: 0 12px 0 0; }
+        [dir="rtl"] .compare-table thead th:last-child { border-radius: 12px 0 0 0; }
+        .compare-table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .compare-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+        .compare-table td { padding: 0.85rem 1.25rem; color: rgba(255,255,255,0.7); font-size: 0.88rem; text-align: center; }
+        .compare-table td:first-child { text-align: start; color: rgba(255,255,255,0.85); font-weight: 600; }
+        .compare-table .yes { color: var(--emerald); }
+        .compare-table .no { color: rgba(255,255,255,0.25); }
+
+        /* ── Contact CTA ── */
+        .contact-strip {
+            background: linear-gradient(135deg, rgba(14,165,233,0.12), rgba(30,64,175,0.1));
+            border: 1px solid rgba(14,165,233,0.25); border-radius: 24px;
+            padding: 2.5rem; text-align: center; margin: 4rem auto 0; max-width: 900px;
+        }
+        .contact-strip h3 { color: #fff; font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+        .contact-strip p { color: rgba(255,255,255,0.55); margin-bottom: 1.75rem; }
+        .contact-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn-wa { background: #25D366; color: #fff; border: none; border-radius: 40px; padding: 0.75rem 1.5rem; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.2s; text-decoration: none; }
+        .btn-wa:hover { opacity: 0.9; transform: scale(1.02); color: #fff; }
+        .btn-phone { background: transparent; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.8); border-radius: 40px; padding: 0.75rem 1.5rem; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.2s; text-decoration: none; }
+        .btn-phone:hover { background: rgba(255,255,255,0.06); color: #fff; }
+
+        /* ── FAQ ── */
+        .faq-section { max-width: 720px; margin: 4rem auto 0; }
+        .faq-section h2 { color: #fff; font-size: 1.6rem; font-weight: 800; margin-bottom: 1.5rem; text-align: center; }
+        .faq-item { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; margin-bottom: 0.75rem; overflow: hidden; }
+        .faq-q { color: #fff; font-weight: 700; padding: 1.1rem 1.25rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; user-select: none; }
+        .faq-q i { color: var(--sky); transition: transform 0.3s; }
+        .faq-item.open .faq-q i { transform: rotate(180deg); }
+        .faq-a { color: rgba(255,255,255,0.6); padding: 0 1.25rem 1.25rem; font-size: 0.9rem; line-height: 1.7; display: none; }
+        .faq-item.open .faq-a { display: block; }
+
+        /* ── Footer ── */
+        .pn-footer { text-align: center; padding: 3rem 0 2rem; color: rgba(255,255,255,0.35); font-size: 0.85rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        .pn-footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+        .pn-footer a:hover { color: var(--sky); }
+    </style>
+</head>
+<body>
+
+<!-- ── Floating Back Button ── -->
+<a href="/" class="floating-back" id="backBtn">
+    <i class="fas fa-arrow-right"></i> <span data-i18n="nav.home">الرئيسية</span>
+</a>
+
+<style>
+    .floating-back {
+        position: fixed; top: 1.5rem; inset-inline-start: 1.5rem; z-index: 100;
+        background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.1); border-radius: 40px;
+        padding: 0.5rem 1rem; color: #fff; text-decoration: none;
+        display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.9rem;
+        transition: 0.2s;
+    }
+    .floating-back:hover { background: rgba(14,165,233,0.2); border-color: rgba(14,165,233,0.4); color: #fff; }
+    [dir="ltr"] .floating-back i { transform: rotate(180deg); }
+</style>
+
+<!-- ── Hero ── -->
+<section class="pricing-hero">
+    <div class="container">
+        <div class="hero-eyebrow">
+            <i class="fas fa-tag"></i>
+            <span data-i18n="pricing.eyebrow">خطط الأسعار</span>
+        </div>
+        <h1 data-i18n="pricing.hero.title">ابدأ مجاناً.<span data-i18n="pricing.hero.title.highlight"> ادفع لاحقاً.</span></h1>
+        <p data-i18n="pricing.hero.desc">سجّل الآن واستمتع بتجربة مجانية كاملة 7 أيام بدون أي قيود. بعدها اختر خطتك الاحترافية.</p>
+
+        <div id="expiredBanner" class="expired-banner" style="display:none;">
+            <i class="fas fa-exclamation-triangle fa-lg"></i>
+            <span data-i18n="pricing.expired.msg">انتهت فترتك التجريبية المجانية. اشترك الآن لمواصلة الاستخدام.</span>
+        </div>
+
+        <div class="trial-banner">
+            <div class="tb-icon"><i class="fas fa-rocket"></i></div>
+            <div class="tb-text">
+                <strong data-i18n="pricing.trial.title">🎉 7 أيام مجاناً — لا بطاقة ائتمان مطلوبة</strong>
+                <span data-i18n="pricing.trial.desc">جميع الأدوات وجميع الميزات متاحة خلال الفترة التجريبية</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ── Plans ── -->
+<section class="pb-5">
+    <div class="container">
+        <div class="plans-row">
+            <!-- Free Plan -->
+            <div class="plan-card">
+                <div class="plan-icon free-icon"><i class="fas fa-gift"></i></div>
+                <div class="plan-name" data-i18n="pricing.free.name">مجاني</div>
+                <div class="plan-desc" data-i18n="pricing.free.desc">تجربة كاملة لمدة 7 أيام</div>
+                <div class="plan-price">
+                    <span class="amount">0$</span>
+                    <div class="trial-note" data-i18n="pricing.free.note">⏱ لمدة 7 أيام ثم 20$/شهر</div>
+                </div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.scans.free">فحوصات غير محدودة خلال التجربة</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.tools.basic">Nmap + OWASP ZAP</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.pdf">تقارير PDF</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.ai.basic">تحليل AI أساسي</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.email.support">دعم عبر البريد الإلكتروني</span></li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i><span data-i18n="pricing.feat.sqlmap.no">SQLMap (المحترفين فقط)</span></li>
+                    <li class="disabled"><i class="fas fa-times-circle"></i><span data-i18n="pricing.feat.wa.no">دعم واتساب الفوري</span></li>
+                </ul>
+                <button class="plan-cta outline" onclick="window.location.href='/signup/'" data-i18n="pricing.free.cta">ابدأ مجاناً</button>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="plan-card featured">
+                <div class="plan-badge" data-i18n="pricing.pro.badge">الأكثر شعبية</div>
+                <div class="plan-icon pro-icon"><i class="fas fa-crown"></i></div>
+                <div class="plan-name" data-i18n="pricing.pro.name">احترافية</div>
+                <div class="plan-desc" data-i18n="pricing.pro.desc">للشركات والمختبرين المحترفين</div>
+                <div class="plan-price">
+                    <span class="amount">20$</span>
+                    <span class="period" data-i18n="pricing.pro.period">/ شهرياً</span>
+                </div>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.scans.unlimited">فحوصات غير محدودة بالكامل</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.tools.all">جميع الأدوات (Nmap, ZAP, SQLMap, WhatWeb)</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.ai.full">تحليل AI هجومي ودفاعي كامل</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.wa.instant">دعم فوري عبر واتساب</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.export">تصدير PDF, JSON, TXT</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.priority">دعم ذو أولوية</span></li>
+                    <li><i class="fas fa-check-circle"></i><span data-i18n="pricing.feat.history">سجل فحوصات غير محدود</span></li>
+                </ul>
+                <button class="plan-cta primary" onclick="alert('Coming soon / قريباً'); return false;" data-i18n="pricing.pro.cta">اشترك عبر واتساب</button>
+            </div>
+        </div>
+
+        <!-- Compare Table -->
+        <div class="compare-section">
+            <h2 data-i18n="pricing.compare.title">مقارنة الخطط</h2>
+            <div class="table-responsive" style="border-radius:16px; overflow:hidden; border:1px solid rgba(14,165,233,0.12);">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th data-i18n="pricing.compare.feature">الميزة</th>
+                            <th data-i18n="pricing.compare.free">مجاني (7 أيام)</th>
+                            <th data-i18n="pricing.compare.pro">احترافي (20$/شهر)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td data-i18n="pricing.row.scans">عدد الفحوصات</td>
+                            <td class="yes" data-i18n="pricing.row.scans.free">غير محدود (تجربة)</td>
+                            <td class="yes" data-i18n="pricing.row.scans.pro">غير محدود</td>
+                        </tr>
+                        <tr>
+                            <td>Nmap</td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>OWASP ZAP</td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>SQLMap</td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td>WhatWeb</td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="pricing.row.ai">تحليل الذكاء الاصطناعي</td>
+                            <td class="yes" data-i18n="pricing.row.ai.basic">أساسي</td>
+                            <td class="yes" data-i18n="pricing.row.ai.full">كامل (هجومي + دفاعي)</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="pricing.row.export">تصدير التقارير</td>
+                            <td class="yes">PDF</td>
+                            <td class="yes">PDF, JSON, TXT</td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="pricing.row.support">دعم واتساب الفوري</td>
+                            <td class="no"><i class="fas fa-times"></i></td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                        </tr>
+                        <tr>
+                            <td data-i18n="pricing.row.history">سجل فحوصات غير محدود</td>
+                            <td class="no"><i class="fas fa-times"></i></td>
+                            <td class="yes"><i class="fas fa-check"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Contact Strip -->
+        <div class="contact-strip">
+            <h3 data-i18n="pricing.contact.title">هل لديك أسئلة؟</h3>
+            <p data-i18n="pricing.contact.desc">تواصل معنا مباشرة — سنساعدك في اختيار الخطة المناسبة لاحتياجاتك</p>
+            <div class="contact-btns">
+                <a href="https://wa.me/201012568949" target="_blank" class="btn-wa">
+                    <i class="fab fa-whatsapp me-2"></i><span data-i18n="pricing.contact.wa">واتساب: 01012568949</span>
+                </a>
+                <a href="tel:+201558715284" class="btn-phone">
+                    <i class="fas fa-phone me-2"></i><span>01558715284</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-section">
+            <h2 data-i18n="pricing.faq.title">الأسئلة الشائعة</h2>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <span data-i18n="pricing.faq.q1">هل أحتاج بطاقة ائتمان للتجربة المجانية؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-a" data-i18n="pricing.faq.a1">لا، التجربة المجانية لا تتطلب أي بيانات دفع. سجّل بإيميلك وابدأ فوراً.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <span data-i18n="pricing.faq.q2">ماذا يحدث بعد انتهاء 7 أيام؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-a" data-i18n="pricing.faq.a2">ستُحوَّل تلقائياً إلى صفحة الأسعار، ويمكنك الاشتراك بالخطة الاحترافية عبر واتساب بسعر 20$ شهرياً.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <span data-i18n="pricing.faq.q3">هل يمكنني إلغاء الاشتراك في أي وقت؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-a" data-i18n="pricing.faq.a3">نعم، يمكنك إلغاء اشتراكك في أي وقت عبر التواصل معنا على واتساب. لا توجد عقود أو رسوم إضافية.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-q" onclick="toggleFaq(this)">
+                    <span data-i18n="pricing.faq.q4">ما طرق الدفع المتاحة؟</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-a" data-i18n="pricing.faq.a4">ندعم عدة طرق دفع. تواصل معنا عبر واتساب وسنرشدك لأنسب طريقة في منطقتك.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="/js/i18n.js"></script>
+<script>
+    // Add pricing translations
+    if (typeof translations !== 'undefined') {
+        const extras = {
+            ar: {
+                "pricing.page.title": "AI Penetration - خطط الأسعار",
+                "pricing.eyebrow": "خطط الأسعار",
+                "pricing.hero.title": "ابدأ مجاناً.",
+                "pricing.hero.title.highlight": " ادفع لاحقاً.",
+                "pricing.hero.desc": "سجّل الآن واستمتع بتجربة مجانية كاملة 7 أيام بدون أي قيود. بعدها اختر خطتك الاحترافية.",
+                "pricing.expired.msg": "انتهت فترتك التجريبية المجانية. اشترك الآن لمواصلة الاستخدام.",
+                "pricing.trial.title": "🎉 7 أيام مجاناً — لا بطاقة ائتمان مطلوبة",
+                "pricing.trial.desc": "جميع الأدوات وجميع الميزات متاحة خلال الفترة التجريبية",
+                "pricing.free.name": "مجاني", "pricing.free.desc": "تجربة كاملة لمدة 7 أيام",
+                "pricing.free.note": "⏱ لمدة 7 أيام ثم 20$/شهر",
+                "pricing.free.cta": "ابدأ مجاناً",
+                "pricing.pro.badge": "الأكثر شعبية", "pricing.pro.name": "احترافية",
+                "pricing.pro.desc": "للشركات والمختبرين المحترفين", "pricing.pro.period": "/ شهرياً",
+                "pricing.pro.cta": "اشترك عبر واتساب",
+                "pricing.feat.scans.free": "فحوصات غير محدودة خلال التجربة",
+                "pricing.feat.tools.basic": "Nmap + OWASP ZAP",
+                "pricing.feat.pdf": "تقارير PDF", "pricing.feat.ai.basic": "تحليل AI أساسي",
+                "pricing.feat.email.support": "دعم عبر البريد الإلكتروني",
+                "pricing.feat.sqlmap.no": "SQLMap (المحترفين فقط)",
+                "pricing.feat.wa.no": "دعم واتساب الفوري",
+                "pricing.feat.scans.unlimited": "فحوصات غير محدودة بالكامل",
+                "pricing.feat.tools.all": "جميع الأدوات (Nmap, ZAP, SQLMap, WhatWeb)",
+                "pricing.feat.ai.full": "تحليل AI هجومي ودفاعي كامل",
+                "pricing.feat.wa.instant": "دعم فوري عبر واتساب",
+                "pricing.feat.export": "تصدير PDF, JSON, TXT",
+                "pricing.feat.priority": "دعم ذو أولوية",
+                "pricing.feat.history": "سجل فحوصات غير محدود",
+                "pricing.compare.title": "مقارنة الخطط",
+                "pricing.compare.feature": "الميزة", "pricing.compare.free": "مجاني (7 أيام)",
+                "pricing.compare.pro": "احترافي (20$/شهر)",
+                "pricing.row.scans": "عدد الفحوصات",
+                "pricing.row.scans.free": "غير محدود (تجربة)", "pricing.row.scans.pro": "غير محدود",
+                "pricing.row.ai": "تحليل الذكاء الاصطناعي",
+                "pricing.row.ai.basic": "أساسي", "pricing.row.ai.full": "كامل (هجومي + دفاعي)",
+                "pricing.row.export": "تصدير التقارير",
+                "pricing.row.support": "دعم واتساب الفوري", "pricing.row.history": "سجل فحوصات غير محدود",
+                "pricing.contact.title": "هل لديك أسئلة؟",
+                "pricing.contact.desc": "تواصل معنا مباشرة — سنساعدك في اختيار الخطة المناسبة لاحتياجاتك",
+                "pricing.contact.wa": "واتساب: 01012568949",
+                "pricing.faq.title": "الأسئلة الشائعة",
+                "pricing.faq.q1": "هل أحتاج بطاقة ائتمان للتجربة المجانية؟",
+                "pricing.faq.a1": "لا، التجربة المجانية لا تتطلب أي بيانات دفع. سجّل بإيميلك وابدأ فوراً.",
+                "pricing.faq.q2": "ماذا يحدث بعد انتهاء 7 أيام؟",
+                "pricing.faq.a2": "ستُحوَّل تلقائياً إلى صفحة الأسعار، ويمكنك الاشتراك بالخطة الاحترافية عبر واتساب بسعر 20$ شهرياً.",
+                "pricing.faq.q3": "هل يمكنني إلغاء الاشتراك في أي وقت؟",
+                "pricing.faq.a3": "نعم، يمكنك إلغاء اشتراكك في أي وقت عبر التواصل معنا على واتساب. لا توجد عقود أو رسوم إضافية.",
+                "pricing.faq.q4": "ما طرق الدفع المتاحة؟",
+                "pricing.faq.a4": "ندعم عدة طرق دفع. تواصل معنا عبر واتساب وسنرشدك لأنسب طريقة في منطقتك.",
+                "nav.home": "الرئيسية", "nav.pricing": "الأسعار", "nav.education": "التعليم",
+            },
+            en: {
+                "pricing.page.title": "AI Penetration - Pricing",
+                "pricing.eyebrow": "Pricing Plans",
+                "pricing.hero.title": "Start Free.",
+                "pricing.hero.title.highlight": " Pay Later.",
+                "pricing.hero.desc": "Register now and enjoy a full 7-day free trial with no restrictions. Then choose your professional plan.",
+                "pricing.expired.msg": "Your free trial has expired. Subscribe now to continue using the platform.",
+                "pricing.trial.title": "🎉 7 Days Free — No Credit Card Required",
+                "pricing.trial.desc": "All tools and all features available during the trial period",
+                "pricing.free.name": "Free", "pricing.free.desc": "Full trial for 7 days",
+                "pricing.free.note": "⏱ 7 days then $20/month",
+                "pricing.free.cta": "Start Free",
+                "pricing.pro.badge": "Most Popular", "pricing.pro.name": "Professional",
+                "pricing.pro.desc": "For companies and professional testers", "pricing.pro.period": "/ month",
+                "pricing.pro.cta": "Subscribe via WhatsApp",
+                "pricing.feat.scans.free": "Unlimited scans during trial",
+                "pricing.feat.tools.basic": "Nmap + OWASP ZAP",
+                "pricing.feat.pdf": "PDF Reports", "pricing.feat.ai.basic": "Basic AI Analysis",
+                "pricing.feat.email.support": "Email Support",
+                "pricing.feat.sqlmap.no": "SQLMap (Pro only)",
+                "pricing.feat.wa.no": "Instant WhatsApp Support",
+                "pricing.feat.scans.unlimited": "Fully unlimited scans",
+                "pricing.feat.tools.all": "All tools (Nmap, ZAP, SQLMap, WhatWeb)",
+                "pricing.feat.ai.full": "Full Offensive & Defensive AI",
+                "pricing.feat.wa.instant": "Instant WhatsApp Support",
+                "pricing.feat.export": "Export PDF, JSON, TXT",
+                "pricing.feat.priority": "Priority Support",
+                "pricing.feat.history": "Unlimited scan history",
+                "pricing.compare.title": "Plan Comparison",
+                "pricing.compare.feature": "Feature", "pricing.compare.free": "Free (7 days)",
+                "pricing.compare.pro": "Pro ($20/month)",
+                "pricing.row.scans": "Scan count",
+                "pricing.row.scans.free": "Unlimited (trial)", "pricing.row.scans.pro": "Unlimited",
+                "pricing.row.ai": "AI Analysis",
+                "pricing.row.ai.basic": "Basic", "pricing.row.ai.full": "Full (Offensive + Defensive)",
+                "pricing.row.export": "Report Export",
+                "pricing.row.support": "Instant WhatsApp Support", "pricing.row.history": "Unlimited scan history",
+                "pricing.contact.title": "Have questions?",
+                "pricing.contact.desc": "Contact us directly — we'll help you choose the right plan for your needs",
+                "pricing.contact.wa": "WhatsApp: 01012568949",
+                "pricing.faq.title": "Frequently Asked Questions",
+                "pricing.faq.q1": "Do I need a credit card for the free trial?",
+                "pricing.faq.a1": "No, the free trial requires no payment information. Register with your email and start instantly.",
+                "pricing.faq.q2": "What happens after 7 days?",
+                "pricing.faq.a2": "You'll be redirected to the pricing page. You can subscribe to the Pro plan via WhatsApp for $20/month.",
+                "pricing.faq.q3": "Can I cancel anytime?",
+                "pricing.faq.a3": "Yes, you can cancel at any time by contacting us via WhatsApp. No contracts or extra fees.",
+                "pricing.faq.q4": "What payment methods are available?",
+                "pricing.faq.a4": "We support multiple payment methods. Contact us via WhatsApp and we'll guide you to the best option for your region.",
+                "nav.home": "Home", "nav.pricing": "Pricing", "nav.education": "Education",
+            }
+        };
+        Object.keys(extras).forEach(lang => {
+            Object.assign(translations[lang], extras[lang]);
+        });
+        // Re-apply to pick up new keys
+        if (typeof applyLocale === 'function') applyLocale(typeof getLocale === 'function' ? getLocale() : 'ar');
+    }
+
+    if (window.location.search.includes('expired=true')) {
+        document.getElementById('expiredBanner').style.display = 'flex';
+    }
+
+    function toggleFaq(el) {
+        el.closest('.faq-item').classList.toggle('open');
+    }
+</script>
+</body>
+</html>

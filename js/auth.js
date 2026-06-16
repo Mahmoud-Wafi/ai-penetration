@@ -344,7 +344,6 @@ function validateSignupForm() {
         validateSignupEmail(),
         validateSignupPassword(),
         validateSignupConfirmPassword(),
-        validateSignupAccessCode(),
     ].every(Boolean);
 }
 
@@ -381,13 +380,11 @@ function initSignupValidation() {
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
     const confirmInput = document.getElementById('confirmPassword');
-    const accessCodeInput = document.getElementById('accessCode');
 
     bindValidation(fullNameInput, validateSignupFullName);
     bindValidation(emailInput, validateSignupEmail);
     bindValidation(passwordInput, validateSignupPassword);
     bindValidation(confirmInput, validateSignupConfirmPassword);
-    bindValidation(accessCodeInput, validateSignupAccessCode);
 
     passwordInput?.addEventListener('input', () => {
         if (confirmInput?.value || confirmInput?.dataset.touched === 'true') {
@@ -410,10 +407,6 @@ function applyLoginServerError(message) {
 function applySignupServerError(message) {
     const loweredMessage = String(message || '').toLowerCase();
 
-    if (loweredMessage.includes('access code')) {
-        markFieldInvalid(document.getElementById('accessCode'), 'This access code is not valid.');
-        return;
-    }
     if (loweredMessage.includes('passwords do not match')) {
         markFieldInvalid(document.getElementById('confirmPassword'), 'Passwords must match.');
         return;
@@ -503,8 +496,7 @@ async function handleSignupSubmit(event) {
             full_name: document.getElementById('fullName').value.trim(),
             email: document.getElementById('email').value.trim(),
             password: document.getElementById('password').value,
-            confirm_password: document.getElementById('confirmPassword').value,
-            access_code: document.getElementById('accessCode').value.trim()
+            confirm_password: document.getElementById('confirmPassword').value
         };
 
         const response = await authFetch('/api/auth/signup', {

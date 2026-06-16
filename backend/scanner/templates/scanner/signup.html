@@ -24,8 +24,8 @@
                     <section class="auth-panel auth-form-panel">
                         <div class="auth-topline">
                             <div>
-                                <div class="auth-form-eyebrow" data-i18n="signup.form.eyebrow">تسجيل مقيّد</div>
-                                <h1 class="auth-form-title" data-i18n="signup.form.title">إنشاء حساب معتمد</h1>
+                                <div class="auth-form-eyebrow" data-i18n="signup.form.eyebrow">تسجيل مجاني</div>
+                                <h1 class="auth-form-title" data-i18n="signup.form.title">إنشاء حساب جديد</h1>
                             </div>
                             <a id="loginLink" class="auth-topline-link" href="/login/?next={{ next_url|urlencode }}">
                                 <span data-i18n="signup.link.login">تسجيل الدخول</span>
@@ -33,7 +33,7 @@
                             </a>
                         </div>
 
-                        <p class="auth-form-subtitle" data-i18n="signup.form.subtitle">سجّل مرة واحدة برمز الوصول الصحيح. بعد الموافقة، يستخدم الوصول البريد الإلكتروني وكلمة المرور فقط.</p>
+                        <p class="auth-form-subtitle" data-i18n="signup.form.subtitle">أنشئ حسابك مجاناً واستمتع بـ 7 أيام تجريبية كاملة. بعد ذلك يمكنك الاشتراك بـ 20$ شهرياً.</p>
 
                         <div id="authMessage" class="alert auth-alert{% if not error %} d-none{% endif %}" role="alert" aria-live="polite">{{ error }}</div>
 
@@ -104,21 +104,6 @@
                                 </div>
                             </div>
 
-                            <div class="auth-field">
-                                <label class="auth-field-label" for="accessCode" data-i18n="signup.label.access">رمز الوصول</label>
-                                <div class="auth-input-shell">
-                                    <span class="auth-input-icon"><i class="fa-solid fa-key"></i></span>
-                                    <input class="form-control auth-input" id="accessCode" name="access_code" type="text" value="{{ form_values.access_code }}"
-                                        placeholder="أدخل رمز الوصول" data-i18n="signup.placeholder.access"
-                                        autocomplete="off" autocapitalize="off" spellcheck="false"
-                                        aria-describedby="signupAccessCodeFeedback" required>
-                                </div>
-                                <div class="auth-field-feedback is-visible" id="signupAccessCodeFeedback"
-                                    data-i18n="signup.access.hint"
-                                    data-i18n-default-message="signup.access.hint"
-                                    aria-live="polite">إذا كنت تحتاج رمز وصول، استخدم تفاصيل الاتصال في هذه الصفحة قبل التسجيل.</div>
-                            </div>
-
                             <button class="btn auth-submit" id="authSubmitButton" type="submit">
                                 <span data-i18n="signup.btn.submit">إنشاء الحساب</span>
                                 <i class="fas fa-arrow-right auth-nav-arrow"></i>
@@ -127,8 +112,8 @@
 
                         <div class="auth-trust-row">
                             <div class="auth-trust-item">
-                                <i class="fas fa-user-shield"></i>
-                                <span data-i18n="signup.trust.code">التحقق من رمز الوصول مرة واحدة</span>
+                                <i class="fas fa-gift"></i>
+                                <span data-i18n="signup.trust.trial">7 أيام تجريبية مجانية</span>
                             </div>
                             <div class="auth-trust-item">
                                 <i class="fas fa-door-open"></i>
@@ -147,56 +132,49 @@
                 <div class="col-lg-5">
                     <section class="auth-panel auth-panel-primary">
                         <div class="auth-brand">
-                            <div class="auth-logo"><i class="fas fa-user-shield"></i></div>
+                            <div class="auth-logo"><i class="fas fa-shield-alt"></i></div>
                             <div class="auth-brand-copy">
                                 <div class="auth-brand-name">AI Penetration</div>
-                                <div class="auth-brand-sub" data-i18n="signup.brand.sub">تسجيل مقيّد</div>
+                                <div class="auth-brand-sub" data-i18n="signup.brand.sub">اشتراك مجاني</div>
                             </div>
                         </div>
 
                         <div class="auth-badge">
-                            <i class="fas fa-key"></i>
-                            <span data-i18n="signup.badge">رمز الوصول مطلوب</span>
+                            <i class="fas fa-gift"></i>
+                            <span data-i18n="signup.badge">7 أيام مجاناً</span>
                         </div>
 
-                        <h2 class="auth-title" data-i18n="signup.hero.title">تسجيل يعتمد الموافقة أولاً.</h2>
-                        <p class="auth-description" data-i18n="signup.hero.desc">تدفق التسجيل مقيّد بالتصميم. رمز وصول صالح يفتح إنشاء الحساب، ثم تنتقل المنصة إلى تجربة تسجيل دخول عادية.</p>
+                        <h2 class="auth-title" data-i18n="signup.hero.title">ابدأ فوراً بدون قيود.</h2>
+                        <p class="auth-description" data-i18n="signup.hero.desc">سجّل بريدك الإلكتروني وكلمة مرور فقط. ستحصل تلقائياً على 7 أيام تجريبية كاملة مع جميع الميزات. بعد انتهاء الفترة، استمر بـ 20$ شهرياً.</p>
 
                         <div class="auth-pill-row">
-                            <div class="auth-pill"><i class="fas fa-shield-check"></i><span data-i18n="signup.pill.controlled">تسجيل مُتحكّم</span></div>
-                            <div class="auth-pill"><i class="fas fa-bolt"></i><span data-i18n="signup.pill.fast">تسجيل دخول سريع بعده</span></div>
+                            <div class="auth-pill"><i class="fas fa-bolt"></i><span data-i18n="signup.pill.fast">تسجيل فوري</span></div>
+                            <div class="auth-pill"><i class="fas fa-shield-check"></i><span data-i18n="signup.pill.controlled">آمن وخاص</span></div>
                         </div>
 
                         <div class="auth-preview-grid">
                             <article class="auth-preview-card">
                                 <div class="auth-preview-label" data-i18n="signup.step1.label">الخطوة 1</div>
-                                <div class="auth-preview-value" data-i18n="signup.step1.value">طلب</div>
-                                <div class="auth-preview-note" data-i18n="signup.step1.note">احصل على رمز الوصول من تفاصيل الاتصال الموضحة أدناه.</div>
+                                <div class="auth-preview-value" data-i18n="signup.step1.value">سجّل</div>
+                                <div class="auth-preview-note" data-i18n="signup.step1.note">أدخل اسمك وبريدك وكلمة مرور قوية.</div>
                             </article>
                             <article class="auth-preview-card">
                                 <div class="auth-preview-label" data-i18n="signup.step2.label">الخطوة 2</div>
-                                <div class="auth-preview-value" data-i18n="signup.step2.value">تسجيل</div>
-                                <div class="auth-preview-note" data-i18n="signup.step2.note">أنشئ الحساب مرة واحدة، ثم انتقل إلى تسجيل الدخول العادي.</div>
+                                <div class="auth-preview-value" data-i18n="signup.step2.value">ابدأ</div>
+                                <div class="auth-preview-note" data-i18n="signup.step2.note">استخدم جميع الأدوات لمدة 7 أيام مجاناً.</div>
                             </article>
                         </div>
 
                         <div class="auth-access-card">
-                            <div class="auth-access-eyebrow" data-i18n="signup.contact.eyebrow">تحتاج الرمز؟</div>
-                            <div class="auth-access-title" data-i18n="signup.contact.title">تواصل معنا</div>
-                            <div class="auth-access-copy" data-i18n="signup.contact.copy">إذا كنت تريد رمز وصول، تواصل معنا قبل محاولة التسجيل.</div>
+                            <div class="auth-access-eyebrow" data-i18n="signup.contact.eyebrow">بعد التجربة</div>
+                            <div class="auth-access-title" data-i18n="signup.contact.title">خطة احترافية</div>
+                            <div class="auth-access-copy" data-i18n="signup.contact.copy">استمر باستخدام المنصة بكاملها مقابل 20$ شهرياً فقط بعد انتهاء الفترة التجريبية.</div>
 
                             <div class="auth-contact-stack">
                                 <div class="auth-contact-card">
-                                    <i class="fas fa-user-tie"></i>
-                                    <div>
-                                        <div class="auth-contact-label" data-i18n="signup.contact.label.contact">اسم التواصل</div>
-                                        <div class="auth-contact-value">PentaScanner AI</div>
-                                    </div>
-                                </div>
-                                <div class="auth-contact-card">
                                     <i class="fab fa-whatsapp"></i>
                                     <div>
-                                        <div class="auth-contact-label" data-i18n="signup.contact.label.whatsapp">واتساب</div>
+                                        <div class="auth-contact-label" data-i18n="signup.contact.label.whatsapp">دعم واتساب</div>
                                         <div class="auth-contact-value"><a href="https://wa.me/201012568949" target="_blank" rel="noopener">{{ contact_whatsapp }}</a></div>
                                     </div>
                                 </div>
@@ -216,10 +194,10 @@
         </div>
 
         <footer class="auth-page-footer" aria-label="Auth support">
-            <div class="auth-page-footer-copy" data-i18n="signup.footer.copy">دعم التسجيل المقيّد متاح قبل الموافقة على الحساب.</div>
+            <div class="auth-page-footer-copy" data-i18n="signup.footer.copy">7 أيام تجريبية مجانية. لا بطاقة ائتمان مطلوبة.</div>
             <div class="auth-page-footer-links">
+                <a href="/pricing/" data-i18n="signup.footer.pricing">خطط الأسعار</a>
                 <a href="https://wa.me/201012568949" target="_blank" rel="noopener" data-i18n="signup.footer.whatsapp">دعم واتساب</a>
-                <a href="tel:+201558715284" data-i18n="signup.footer.call">الاتصال بالدعم</a>
             </div>
         </footer>
     </div>

@@ -16,7 +16,7 @@ if _env_file.is_file():
 
 
 SECRET_KEY = os.getenv(
-    "DJANGO_SECRET_KEY", "django-insecure-in01jltzji2+&s6*r&&*csm8fsvz+t4r0@o1z+===-ryd3^)!s"
+    "DJANGO_SECRET_KEY", "django-insecure-development-key-change-me"
 )
 
 DEBUG = os.getenv("DEBUG", "True").lower() == "true"
@@ -93,7 +93,7 @@ else:
             "ENGINE": _DB_ENGINE,
             "NAME": os.getenv("DB_NAME", "penta_ai"),
             "USER": os.getenv("DB_USER", "postgres"),
-            "PASSWORD": os.getenv("DB_PASSWORD", "cubra2004"),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
             "HOST": os.getenv("DB_HOST", "localhost"),
             "PORT": os.getenv("DB_PORT", "5432"),
         }
@@ -131,7 +131,8 @@ STATIC_URL = "static/"
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/login/"
-SIGNUP_ACCESS_CODE = os.getenv("SIGNUP_ACCESS_CODE", "penta12@")
+# Access code registration removed — users can sign up freely with a 7-day trial.
+# SIGNUP_ACCESS_CODE = os.getenv("SIGNUP_ACCESS_CODE", "penta12@")
 
 FRONTEND_ORIGINS = [
     origin.strip()
@@ -152,6 +153,20 @@ SESSION_COOKIE_SAMESITE = "Lax"
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+# Best model for deep Arabic security analysis on Groq free tier
+AI_MODEL = os.getenv("AI_MODEL", "llama-3.3-70b-versatile")
+
+# Email settings (Gmail SMTP)
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "noreply@example.com"
+)
 
 # Rate Limiting & Throttling
 REST_FRAMEWORK = {
@@ -204,12 +219,42 @@ LOGGING = {
     },
     "root": {
         "handlers": ["console"],
-        "level": "INFO",
+        "level": "WARNING",
     },
     "loggers": {
+        # ── Scanner app: write to both console and log file ──────────────
         "scanner": {
             "handlers": ["console", "file"],
             "level": "INFO",
+            "propagate": False,
+        },
+        # ── Silence noisy third-party & Django internals ─────────────────
+        # httpx internal HTTP client (ZAP polling produces hundreds of lines)
+        "httpx": {
+            "handlers": [],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "httpcore": {
+            "handlers": [],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        # Django request/dev-server access logs ([16/Jun/...] "GET ..." lines)
+        "django.server": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        "django.request": {
+            "handlers": ["console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
+        # Axes brute-force library
+        "axes": {
+            "handlers": [],
+            "level": "WARNING",
             "propagate": False,
         },
     },
